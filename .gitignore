@@ -1,0 +1,8 @@
+# built output — regenerate with `make`
+out/
+*.pdf
+
+# editor / OS noise
+.DS_Store
+*.swp
+.tinymist/
