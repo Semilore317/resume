@@ -22,5 +22,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: resume-pdfs
-          path: out/*.pdf
+          path: |
+            out/with-instructor/*.pdf
+            out/without-instructor/*.pdf
           if-no-files-found: error
