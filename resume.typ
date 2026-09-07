@@ -1,5 +1,5 @@
 // ============================================================
-// Abraham Bankole — resume
+// Abraham Bankole - resume
 // Typst. Compile:  typst compile resume.typ
 // Live preview:    typst watch resume.typ
 // ============================================================
@@ -16,21 +16,33 @@
     vantage: false,
     skoll: true,
     summary: none,
-    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Programming Principles and Paradigms",
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Programming Principles and Paradigms, Computer Organization and Architecture",
+    languages: "Java, C#, TypeScript, Kotlin, Python, SQL, JavaScript, C++",
+    platforms: "Spring Boot, ASP.NET Core, React, Angular, PostgreSQL, Kafka, Debezium, Liquibase",
+    infrastructure_label: "Tools & Infrastructure",
+    infrastructure: "Docker, Docker Compose, Azure, Git, GitHub, Linux",
   ),
   trading: (
     rosetta: false,
     vantage: false,
     skoll: true,
     summary: [Computer Science student building exchange infrastructure, trading clients, and data-intensive systems. Interested in deterministic processing, market-data delivery, correctness under load, and reproducible analysis.],
-    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Probability II, Statistical Inference II",
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Probability II, Statistical Inference II",
+    languages: "C#, C++, Java, Python, TypeScript, SQL",
+    platforms: ".NET 10, ASP.NET Core, WebSockets, REST APIs, xUnit, CMake",
+    infrastructure_label: "Tools & Infrastructure",
+    infrastructure: "PostgreSQL, Kafka, Docker, Azure, Git, GitHub, Linux",
   ),
   fintech: (
     rosetta: false,
     vantage: true,
     skoll: false,
     summary: [Computer Science student building reliable financial systems across payments, transaction processing, fraud analysis, and event-driven backends, with a focus on data integrity, security, auditability, and real-time delivery.],
-    coursework: "Software Engineering, Information Management Systems, Systems Analysis, Data Structures, Introduction to Algorithms, Programming Principles and Paradigms",
+    coursework: "Software Engineering, Systems Programming, Information Management Systems, Systems Analysis, Data Structures, Introduction to Algorithms, Programming Principles and Paradigms",
+    languages: "Java, Kotlin, TypeScript, SQL, C#, Python",
+    platforms: "Spring Boot, Ktor, REST APIs, PostgreSQL, Kafka, Debezium, Memgraph, Server-Sent Events",
+    infrastructure_label: "Infrastructure & Security",
+    infrastructure: "Docker, Docker Compose, Azure, JWT, Spring Security, Git, GitHub, Linux",
   ),
 ).at(variant)
 
@@ -41,7 +53,7 @@
 // -------------------------------------------------------------
 
 #let name = "Abraham Bankole"
-#let tagline = "Software Engineer | CS Major"
+#let tagline = "Software Engineer | Computer Science Student"
 #let contact = (
   "Lagos, Nigeria",
   link("mailto:abraham.oluwasemilore.bankole@gmail.com")[abraham.oluwasemilore.bankole\@gmail.com],
@@ -85,7 +97,7 @@
 
 // --- tight bullet list -----------------------------------------
 #let bullets(..items) = {
-  set list(indent: 0.55em, spacing: 0.28em, marker: [•])
+  set list(indent: 0.55em, spacing: 0.28em, marker: [-])
   set text(size: 9.1pt)
   v(0.1em)
   list(..items)
@@ -113,11 +125,11 @@
 
 #entry(
   "University of Ibadan",
-  "B.Sc. Computer Science",
+  "Bachelor of Science (B.Sc.) in Computer Science",
   "Ibadan, Nigeria",
 )
 #v(-0.8em)
-#align(right)[#text(size: 9pt, style: "italic")[Expected July 2028]]
+#align(right)[#text(size: 9pt, style: "italic")[Expected Graduation: July 2028]]
 #v(-0.15em)
 #text(size: 8.9pt)[*Relevant Coursework:* #profile.coursework]
 
@@ -125,35 +137,34 @@
 = Technical Skills
 
 #set text(size: 9.5pt)
-*Languages:* Java, C\#, TypeScript, Kotlin, Python, SQL (PostgreSQL), JavaScript, C++ \
-*Data & Messaging:* PostgreSQL, Memgraph, Apache Kafka, Debezium (CDC), Liquibase \
-*Infrastructure:* Docker, Docker Compose, AWS, Azure, Git/GitHub, Linux
+*Languages:* #profile.languages \
+*Frameworks & Data:* #profile.platforms \
+*#profile.infrastructure_label:* #profile.infrastructure
 #set text(size: 10pt)
 
 // ============================================================
 = Experience
 
 #entry(
-  "LLL Labs - Research Engineering Contributor",
+  "Research Engineering Contributor | LLL Labs",
   "TypeScript, React, Python, Geospatial Data",
   "Aug 2026 - Present",
 )
 #if variant == "trading" {
   bullets(
-    [Built a reproducible Python pipeline transforming nine official European Commission GHSL raster archives into a 955 by 590-cell, 200 m dataset for analysing population and building-footprint change across Lagos.],
-    [Added provenance manifests and regression tests to make the multi-source research dataset traceable and repeatable across processing runs.],
+    [Enabled browser-based comparison of modelled population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020 by engineering a reproducible pipeline over nine European Commission GHSL rasters.],
   )
 } else {
   bullets(
-    [Built an interactive research platform organizing 42 Lagos urban-development questions into actor, analytical-lens, and evidence workflows, with accessible nested-sphere navigation and 126 evidence graph contracts.],
-    [Developed a reproducible Python pipeline transforming nine official European Commission GHSL raster archives into a 955 by 590-cell, 200 m browser dataset covering population and building-footprint change from 2000-2020, with provenance records and regression tests.],
+    [Built an accessible React research platform organizing 42 Lagos urban-development questions across stakeholders, research lenses, and evidence relationships.],
+    [Enabled browser-based comparison of modelled population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020 by engineering a reproducible pipeline over nine European Commission GHSL rasters.],
   )
 }
 
 #entry(
-  "SkillsForge — Backend Intern",
+  "Backend Intern | SkillsForge",
   "Java 21, Spring Boot, Spring Security, PostgreSQL, Liquibase",
-  "Jan – Mar 2026",
+  "Jan 2026 - Mar 2026",
 )
 #bullets(
   [Built validated expense APIs, stateless JWT authentication, permission-gated transaction flows, and user-scoped data access for a shared Spring Boot backend.],
@@ -170,11 +181,11 @@
 #entry(
   "Valkyrie",
   "C#, .NET 10, ASP.NET Core, WebSockets, Angular, TypeScript, xUnit, FluentAssertions",
-  "Jun 2026 – Present",
+  "Jun 2026 - Present",
 )
 #let valkyrie_bullets = (
   [Built a multi-instrument .NET 10 exchange simulator from scratch, combining a limit order book and matching engine with ASP.NET Core REST/WebSocket APIs and an Angular dashboard.],
-  [Used sorted price levels, hash-indexed order IDs, and doubly linked FIFO queues for O(log n) best-price access, O(1) average order lookup/unlinking, and exact integer-cent pricing.],
+  [Designed the order book for O(log n) best-price access and O(1) average order lookup and cancellation using sorted price levels, indexed order IDs, FIFO queues, and integer-cent pricing.],
   [Streamed multi-instrument books and trades over WebSockets from selectable synthetic and LOBSTER sources; computed session buy/sell VWAP and maker execution share in Angular.],
 )
 #if variant == "fintech" {
@@ -185,7 +196,7 @@
 
 #if show_skoll [
   #entry(
-    "Sköll",
+    "Skoll",
     "C++20, CMake, IXWebSocket, nlohmann/json, doctest",
     "Aug 2026",
   )
@@ -198,7 +209,7 @@
 #entry(
   "RuneStone-Bank",
   "Java 21, Kotlin, Spring Boot, Kafka, PostgreSQL, Debezium, Docker, Azure",
-  "Nov 2025 – Present",
+  "Nov 2025 - Present",
 )
 #let runestone_bullets = (
   [Structured a Java/Kotlin modular monolith into user/security, transaction, statement, and email domains, using service interfaces for synchronous calls and Kafka events for notifications.],
@@ -233,7 +244,7 @@
   "May 2026",
 )
 #bullets(
-  [Built a rule-based Yorùbá interpreter in Java with a hand-written lexer and recursive-descent parser that emits ASTs for noun, verb, prepositional, and compound-sentence structures.],
+  [Built a rule-based Yoruba interpreter in Java with a hand-written lexer and recursive-descent parser that emits ASTs for noun, verb, prepositional, and compound-sentence structures.],
   [Merged three JSON/JSONL lexicons through Gson into a normalized symbol table, resolving diacritic variants and part-of-speech ambiguity during tokenization.],
   [Implemented morphological analysis, Levenshtein spelling suggestions, and rule-based grapheme-to-phoneme conversion with IPA output.],
 )
@@ -249,7 +260,7 @@
 }
 
 #bullets(
-  [*Top 20 in Nigeria*, IEEEXtreme 19.0, IEEE's 24-hour global programming competition.],
+  [*Top 20 in Nigeria*, IEEEXtreme 19.0, the IEEE 24-hour global programming competition.],
   [*Top 50 Finalist and Team Lead*, SquadCo National Hackathon. Judged on API performance and system design.],
   [*3rd Place*, Quasito Systems Design Hackathon.],
   ..instructor_achievement,

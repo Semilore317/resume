@@ -102,8 +102,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-to-drive.ps1
 ```
 
-Instructor copies have `_with_instructor` in their filenames. If the Drive
-letter changes, override it for that run:
+The publisher preserves the build folders in Drive:
+
+- `Latest/with-instructor/`
+- `Latest/without-instructor/`
+
+Both folders use the same clean filenames, such as
+`Abraham_Bankole_Resume_general.pdf`; the folder name identifies whether the
+Java instructor achievement is included.
+
+If the Drive letter changes, override it for that run:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-to-drive.ps1 -Destination "H:\My Drive\Resume\Latest"

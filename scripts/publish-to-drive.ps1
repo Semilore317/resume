@@ -15,19 +15,20 @@ $published = 0
 $variantNames = $Variants.Split(' ', [System.StringSplitOptions]::RemoveEmptyEntries)
 
 $sourceSets = @(
-    @{ Directory = 'without-instructor'; Suffix = '' },
-    @{ Directory = 'with-instructor'; Suffix = '_with_instructor' }
+    'without-instructor',
+    'with-instructor'
 )
 
 foreach ($sourceSet in $sourceSets) {
-    $sourceDirectory = Join-Path $repoRoot "out\$($sourceSet.Directory)"
+    $sourceDirectory = Join-Path $repoRoot "out\$sourceSet"
+    $destinationDirectory = Join-Path $Destination $sourceSet
+    New-Item -ItemType Directory -Path $destinationDirectory -Force | Out-Null
 
     foreach ($variant in $variantNames) {
         $pdf = Get-Item -LiteralPath (Join-Path $sourceDirectory "Abraham_Bankole_Resume_$variant.pdf")
-        $destinationName = '{0}{1}{2}' -f $pdf.BaseName, $sourceSet.Suffix, $pdf.Extension
-        $destinationPath = Join-Path $Destination $destinationName
+        $destinationPath = Join-Path $destinationDirectory $pdf.Name
         Copy-Item -LiteralPath $pdf.FullName -Destination $destinationPath -Force
-        Write-Output "Published $destinationName"
+        Write-Output "Published $sourceSet\$($pdf.Name)"
         $published++
     }
 }
