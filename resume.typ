@@ -11,15 +11,33 @@
 #let include_instructor = sys.inputs.at("instructor", default: "without") == "with"
 
 #let profile = (
-  general: (rosetta: true,  vantage: false, skoll: true,  summary: false),
-  trading: (rosetta: false, vantage: false, skoll: true,  summary: true),
-  fintech: (rosetta: false, vantage: true,  skoll: false, summary: true),
+  general: (
+    rosetta: false,
+    vantage: false,
+    skoll: true,
+    summary: none,
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Programming Principles and Paradigms",
+  ),
+  trading: (
+    rosetta: false,
+    vantage: false,
+    skoll: true,
+    summary: [Computer Science student building exchange infrastructure, trading clients, and data-intensive systems. Interested in deterministic processing, market-data delivery, correctness under load, and reproducible analysis.],
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Probability II, Statistical Inference II",
+  ),
+  fintech: (
+    rosetta: false,
+    vantage: true,
+    skoll: false,
+    summary: [Computer Science student building reliable financial systems across payments, transaction processing, fraud analysis, and event-driven backends, with a focus on data integrity, security, auditability, and real-time delivery.],
+    coursework: "Software Engineering, Information Management Systems, Systems Analysis, Data Structures, Introduction to Algorithms, Programming Principles and Paradigms",
+  ),
 ).at(variant)
 
 #let show_rosetta = profile.rosetta
 #let show_vantage = profile.vantage
 #let show_skoll = profile.skoll
-#let show_summary = profile.summary
+#let summary = profile.summary
 // -------------------------------------------------------------
 
 #let name = "Abraham Bankole"
@@ -84,12 +102,10 @@
   #text(size: 8.4pt)[#contact.join([ #sym.bar.v ])]
 ]
 
-#if show_summary [
+#if summary != none [
   #v(0.35em)
   #set text(size: 9.4pt)
-  Software-engineering-focused CS major driven more by curiosity about how systems behave than
-  by credentials. Comfortable ranging from low-level detail to high-level design, with a bias
-  toward correctness and ordering under load.
+  #summary
 ]
 
 // ============================================================
@@ -102,6 +118,8 @@
 )
 #v(-0.8em)
 #align(right)[#text(size: 9pt, style: "italic")[Expected July 2028]]
+#v(-0.15em)
+#text(size: 8.9pt)[*Relevant Coursework:* #profile.coursework]
 
 // ============================================================
 = Technical Skills
@@ -116,14 +134,34 @@
 = Experience
 
 #entry(
+  "LLL Labs - Research Engineering Contributor",
+  "TypeScript, React, Python, Geospatial Data",
+  "Aug 2026 - Present",
+)
+#if variant == "trading" {
+  bullets(
+    [Built a reproducible Python pipeline transforming nine official European Commission GHSL raster archives into a 955 by 590-cell, 200 m dataset for analysing population and building-footprint change across Lagos.],
+    [Added provenance manifests and regression tests to make the multi-source research dataset traceable and repeatable across processing runs.],
+  )
+} else {
+  bullets(
+    [Built an interactive research platform organizing 42 Lagos urban-development questions into actor, analytical-lens, and evidence workflows, with accessible nested-sphere navigation and 126 evidence graph contracts.],
+    [Developed a reproducible Python pipeline transforming nine official European Commission GHSL raster archives into a 955 by 590-cell, 200 m browser dataset covering population and building-footprint change from 2000-2020, with provenance records and regression tests.],
+  )
+}
+
+#entry(
   "SkillsForge — Backend Intern",
   "Java 21, Spring Boot, Spring Security, PostgreSQL, Liquibase",
   "Jan – Mar 2026",
 )
 #bullets(
-  [Shipped four merged pull requests to a shared expense-tracker backend, implementing expense creation and retrieval endpoints with validation and controller-service-DTO separation.],
-  [Implemented stateless JWT signup/login and permission-gated transaction APIs with Spring Security, BCrypt password hashing, and user-scoped data access.],
-  [Added Liquibase and authored PostgreSQL migrations for user accounts and transaction ownership, with Hibernate schema generation disabled.],
+  [Built validated expense APIs, stateless JWT authentication, permission-gated transaction flows, and user-scoped data access for a shared Spring Boot backend.],
+  ..if variant != "trading" {
+    ([Added Liquibase migrations for user accounts and transaction ownership, replacing automatic Hibernate schema generation with controlled PostgreSQL schema changes.],)
+  } else {
+    ()
+  },
 )
 
 // ============================================================
@@ -134,11 +172,16 @@
   "C#, .NET 10, ASP.NET Core, WebSockets, Angular, TypeScript, xUnit, FluentAssertions",
   "Jun 2026 – Present",
 )
-#bullets(
+#let valkyrie_bullets = (
   [Built a multi-instrument .NET 10 exchange simulator from scratch, combining a limit order book and matching engine with ASP.NET Core REST/WebSocket APIs and an Angular dashboard.],
   [Used sorted price levels, hash-indexed order IDs, and doubly linked FIFO queues for O(log n) best-price access, O(1) average order lookup/unlinking, and exact integer-cent pricing.],
   [Streamed multi-instrument books and trades over WebSockets from selectable synthetic and LOBSTER sources; computed session buy/sell VWAP and maker execution share in Angular.],
 )
+#if variant == "fintech" {
+  bullets(..valkyrie_bullets.slice(0, 2))
+} else {
+  bullets(..valkyrie_bullets)
+}
 
 #if show_skoll [
   #entry(
@@ -157,12 +200,18 @@
   "Java 21, Kotlin, Spring Boot, Kafka, PostgreSQL, Debezium, Docker, Azure",
   "Nov 2025 – Present",
 )
-#bullets(
+#let runestone_bullets = (
   [Structured a Java/Kotlin modular monolith into user/security, transaction, statement, and email domains, using service interfaces for synchronous calls and Kafka events for notifications.],
   [Secured stateless JWT APIs with method-level ownership checks, restricting credit/debit to admins and transfers, histories, profiles, and statements to account owners.],
   [Implemented a transactional outbox for account and transfer events, capturing PostgreSQL WAL with Debezium and routing Kafka events to Kotlin email listeners.],
-  [Automated GraalVM native-image builds, Docker publishing, and Azure VM deployment with GitHub Actions; provisioned PostgreSQL, Kafka, and Debezium locally with Docker Compose.],
 )
+#if variant == "trading" {
+  bullets(runestone_bullets.at(2))
+} else if variant == "fintech" {
+  bullets(..runestone_bullets)
+} else {
+  bullets(runestone_bullets.at(1), runestone_bullets.at(2))
+}
 
 #if show_vantage [
 #entry(
@@ -171,10 +220,9 @@
   "May 2026",
 )
 #bullets(
-  [Stood up a real-time transaction-auditing layer, as measured by live ingestion of payment-gateway webhooks end-to-end, by pairing a TypeScript dashboard with an async JVM backend alongside one other engineer at Nigeria's largest fintech hackathon.],
-  [Made ingested payment data usable by downstream consumers, as measured by fully OpenAPI-documented REST routes, by building the webhook-ingestion layer against live payment gateways.],
-  [Delivered fraud signals to the client in real time, as measured by continuous trust-score and telemetry updates with no polling, by implementing SSE streaming handlers in Ktor.],
-  [Surfaced mule-account rings from raw transaction data, as measured by clustered account relationships visible in-graph, by loading relational tracking data into Memgraph and modelling dependencies via Docker Compose.],
+  [Built a real-time transaction-auditing layer that ingested live payment-gateway webhooks through an asynchronous Kotlin backend and exposed documented REST routes to downstream consumers.],
+  [Delivered continuous trust-score and telemetry updates without polling by implementing server-sent event handlers in Ktor.],
+  [Surfaced mule-account rings by modelling transaction relationships in Memgraph and presenting clustered account dependencies in a TypeScript dashboard.],
 )
 ]
 
@@ -204,6 +252,5 @@
   [*Top 20 in Nigeria*, IEEEXtreme 19.0, IEEE's 24-hour global programming competition.],
   [*Top 50 Finalist and Team Lead*, SquadCo National Hackathon. Judged on API performance and system design.],
   [*3rd Place*, Quasito Systems Design Hackathon.],
-  [*Technical Lead*, Stalwart Crest Students Innovation Club.],
   ..instructor_achievement,
 )
