@@ -1,151 +1,105 @@
-# resume
+# Abraham Bankole's resume
 
-Single-source resume in [Typst](https://typst.app). One `.typ` file, several
-variants selected at build time. Private repo.
+This is the source for my resume. The content and layout live in
+[`resume.typ`](resume.typ), and Typst builds the PDFs.
 
----
+The repository is the source of truth. Google Drive only holds the finished
+PDFs so they are easy to access and submit from a phone, tablet, or PC.
 
-## One-time setup
+## Resume variants
 
-### 1. Typst CLI
+| Variant | Best for | Included projects |
+| --- | --- | --- |
+| `general` | General software engineering | Valkyrie, Sköll, RuneStone-Bank, Rosetta |
+| `trading` | Exchanges and market infrastructure | Valkyrie, Sköll, RuneStone-Bank |
+| `fintech` | Payments, fraud, and risk | Valkyrie, RuneStone-Bank, Vantage |
 
-Not in Debian's repos. Grab the static binary:
+Each variant is built both with and without the Java instructor achievement.
 
-```sh
-curl -fsSL https://github.com/typst/typst/releases/latest/download/typst-x86_64-unknown-linux-musl.tar.xz \
-  | tar -xJ -C /tmp
-mkdir -p ~/.local/bin
-install /tmp/typst-x86_64-unknown-linux-musl/typst ~/.local/bin/
-typst --version
-```
+## Making changes
 
-Make sure `~/.local/bin` is on your `PATH` (add to `~/.zshrc` if not).
+1. Pull the latest version before editing:
 
-Alternative, if you'd rather manage it with cargo:
+   ```sh
+   git pull
+   ```
 
-```sh
-cargo install --locked typst-cli
-```
+2. Edit `resume.typ`. Most ordinary updates only require changing the text in
+   the relevant experience, project, skills, or achievement section.
 
-### 2. Neovim
+3. Build the most relevant variant and open its PDF to check the result:
 
-Two pieces: `tinymist` (the language server — completion, diagnostics,
-formatting) and `typst-preview.nvim` (live browser preview with cursor sync).
+   ```sh
+   make general
+   make trading
+   make fintech
+   ```
 
-With `lazy.nvim`:
+   These commands create PDFs in `out/without-instructor/`. To build every
+   variant both with and without the instructor achievement, run:
 
-```lua
-{
-  "mason-org/mason.nvim",
-  opts = { ensure_installed = { "tinymist" } },
-},
-{
-  "chomosuke/typst-preview.nvim",
-  ft = "typst",
-  build = function() require("typst-preview").update() end,
-  opts = {},
-},
-```
+   ```sh
+   make
+   ```
 
-And configure the server:
+4. After checking the PDF, save the change to GitHub:
 
-```lua
-vim.lsp.config("tinymist", {
-  settings = {
-    formatterMode = "typstyle",
-    exportPdf = "never",   -- Makefile owns PDF output; see note below
-  },
-})
-vim.lsp.enable("tinymist")
-```
+   ```sh
+   git add resume.typ
+   git commit -m "update resume"
+   git push
+   ```
 
-Note on `exportPdf`: tinymist can export on every keystroke. Leave it `never`
-so the only PDFs that exist are the ones `make` produced — otherwise you get
-stray files with names that don't match the variant scheme.
+Use a more specific commit message when possible, such as `update Valkyrie
+project bullets`.
 
-If Neovim doesn't recognise `.typ`:
+## Publishing to Google Drive
 
-```lua
-vim.filetype.add({ extension = { typ = "typst" } })
-```
-
-**Battery warning:** tinymist recompiles as you type. On a laptop away from
-power, set `tinymist.syntaxOnly` to `onPowerSaving`.
-
-### 3. JetBrains / Zed
-
-Both work — there's a Typst plugin for JetBrains IDEs and Zed has a Typst
-extension backed by the same `tinymist` server. Neovim has the best preview
-story right now, so that's the recommended default, but nothing here is
-editor-specific. The Makefile is the real interface.
-
----
-
-## Daily use
+Google Drive for desktop exposes the intended account at `G:`. To rebuild all
+variants and copy the six finished PDFs into
+`G:\My Drive\Resume\Latest`, run:
 
 ```sh
-make            # build every variant into out/
-make trading    # build one variant
-make watch      # live rebuild, general variant
-make watch V=trading
-make clean
+make publish-drive
 ```
 
-In Neovim, `:TypstPreview` opens the live browser preview. That's the loop for
-actual editing; `make` is for producing the file you attach to an application.
-
----
-
-## Variants
-
-Defined at the top of `resume.typ`. Add a row to `profile` and a name to
-`VARIANTS` in the Makefile to create a new one.
-
-| Variant   | Contents                                     | Use for                          |
-|-----------|----------------------------------------------|----------------------------------|
-| `general` | Valkyrie, RuneStone-Bank, Rosetta            | Default. General SWE roles.      |
-| `trading` | Valkyrie, RuneStone-Bank + summary           | Exchanges, market infrastructure |
-| `fintech` | Valkyrie, RuneStone-Bank, Vantage + summary  | Payments, fraud, risk            |
-| `full`    | Everything                                   | Two pages. Rarely what you want. |
-
-Behind the scenes this is `sys.inputs`, so nothing is edited by hand and
-nothing needs flipping back.
-
----
-
-## Git workflow
-
-Branches aren't the right tool here — variants are a build flag, so `main`
-holds the truth and you rebuild rather than merge.
+Instructor copies have `_with_instructor` in their filenames. If the Drive
+letter changes, override it for that run:
 
 ```sh
-git init && git branch -M main
-gh repo create resume --private --source=. --remote=origin
-git add . && git commit -m "typst resume"
-git push -u origin main
+make publish-drive DRIVE_LATEST="H:/My Drive/Resume/Latest"
 ```
 
-Use branches only for real edits you're unsure about — rewriting a project's
-bullets, trying a different layout. Merge or drop them.
+Only finished PDFs are published. The Git repository, temporary files, and
+build folders are not synced through Drive.
 
-### PDFs are gitignored
+## Live preview
 
-Built output doesn't belong in version control; the `.typ` file plus a commit
-hash reproduces any PDF exactly. CI builds all four variants on every push to
-`main` and uploads them as an artifact, so there's always a downloadable set
-without committing binaries.
+For a continuously rebuilding preview of the general variant:
 
-If you'd rather keep a permanent record of exactly what you sent somewhere, tag
-it: `git tag binance-2026-07 && git push --tags`. That's more honest than a
-folder of near-identical PDFs.
+```sh
+make watch
+```
 
----
+Use another variant with `make watch V=trading` or `make watch V=fintech`.
+Any editor with Typst support is fine; no editor-specific setup is required by
+this repository.
 
-## Gotchas
+## How variants work
 
-- `#` starts a code expression in Typst. Write `C\#`, not `C#`. This will bite
-  you at least once.
-- Typst is **not** LaTeX. Syntax doesn't transfer; the
-  [docs](https://typst.app/docs/) are short and worth an hour.
-- `typst watch` writes on every keystroke. Don't point it at a PDF you have
-  open in a viewer that locks files.
+The selected variant comes from Typst's `variant` input. The profile near the
+top of `resume.typ` controls which optional projects and summary appear. The
+`instructor` input controls whether the Java instructor achievement appears.
+
+To add a new variant, add its profile to `resume.typ` and its name to `VARIANTS`
+in the `Makefile`.
+
+## Generated files
+
+- `out/with-instructor/` contains instructor versions.
+- `out/without-instructor/` contains standard versions.
+- `make clean` removes all locally generated PDFs.
+
+Generated PDFs are intentionally ignored by Git because they can always be
+rebuilt from `resume.typ`. GitHub Actions also builds the variants after every
+push and stores them as a workflow artifact.

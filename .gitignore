@@ -1,8 +1,12 @@
 # built output — regenerate with `make`
 out/
 *.pdf
+*.docx
+output/
+tmp/
 
 # editor / OS noise
 .DS_Store
 *.swp
 .tinymist/
+*Zone.Identifier*
