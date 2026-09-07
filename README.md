@@ -10,11 +10,37 @@ PDFs so they are easy to access and submit from a phone, tablet, or PC.
 
 | Variant | Best for | Included projects |
 | --- | --- | --- |
-| `general` | General software engineering | Valkyrie, Sköll, RuneStone-Bank, Rosetta |
+| `general` | General software engineering | Valkyrie, Sköll, RuneStone-Bank |
 | `trading` | Exchanges and market infrastructure | Valkyrie, Sköll, RuneStone-Bank |
 | `fintech` | Payments, fraud, and risk | Valkyrie, RuneStone-Bank, Vantage |
 
-Each variant is built both with and without the Java instructor achievement.
+All variants include the LLL Labs and SkillsForge experience entries. Relevant
+coursework and summaries are tailored to the target role. Each variant is built
+both with and without the Java instructor achievement.
+
+## Setup
+
+The resume requires [Typst](https://typst.app/) and, on Linux, GNU Make.
+
+### Omarchy and other Arch-based Linux systems
+
+Install both tools from the official Arch repositories:
+
+```sh
+sudo pacman -S --needed typst make
+```
+
+### Windows
+
+Install Typst with WinGet, then restart the terminal so the command is added to
+`PATH`:
+
+```powershell
+winget install --id Typst.Typst
+```
+
+GNU Make is optional on Windows. The included PowerShell build script provides
+the same full-build workflow.
 
 ## Making changes
 
@@ -27,7 +53,8 @@ Each variant is built both with and without the Java instructor achievement.
 2. Edit `resume.typ`. Most ordinary updates only require changing the text in
    the relevant experience, project, skills, or achievement section.
 
-3. Build the most relevant variant and open its PDF to check the result:
+3. On Linux, build the most relevant variant and open its PDF to check the
+   result:
 
    ```sh
    make general
@@ -35,11 +62,23 @@ Each variant is built both with and without the Java instructor achievement.
    make fintech
    ```
 
-   These commands create PDFs in `out/without-instructor/`. To build every
-   variant both with and without the instructor achievement, run:
+   These commands create PDFs in `out/without-instructor/`. To build all six
+   PDFs, run:
 
    ```sh
    make
+   ```
+
+   On Windows, build all six PDFs with:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
+   ```
+
+   To build selected variants on Windows, pass their names as one string:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Variants "trading fintech"
    ```
 
 4. After checking the PDF, save the change to GitHub:
@@ -53,25 +92,30 @@ Each variant is built both with and without the Java instructor achievement.
 Use a more specific commit message when possible, such as `update Valkyrie
 project bullets`.
 
-## Publishing to Google Drive
+## Publishing to Google Drive on Windows
 
-Google Drive for desktop exposes the intended account at `G:`. To rebuild all
-variants and copy the six finished PDFs into
-`G:\My Drive\Resume\Latest`, run:
+Google Drive for desktop exposes the intended account at `G:`. Build the PDFs,
+then copy all six into `G:\My Drive\Resume\Latest`:
 
-```sh
-make publish-drive
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-to-drive.ps1
 ```
 
 Instructor copies have `_with_instructor` in their filenames. If the Drive
 letter changes, override it for that run:
 
-```sh
-make publish-drive DRIVE_LATEST="H:/My Drive/Resume/Latest"
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/publish-to-drive.ps1 -Destination "H:\My Drive\Resume\Latest"
 ```
 
 Only finished PDFs are published. The Git repository, temporary files, and
 build folders are not synced through Drive.
+
+The Drive helper is Windows-specific because it targets Google Drive for
+desktop. On Omarchy, use GitHub to sync the source repository and run `make`
+locally. A Linux Drive mount can still be used, but its path must be configured
+separately.
 
 ## Live preview
 
@@ -88,8 +132,8 @@ this repository.
 ## How variants work
 
 The selected variant comes from Typst's `variant` input. The profile near the
-top of `resume.typ` controls which optional projects and summary appear. The
-`instructor` input controls whether the Java instructor achievement appears.
+top of `resume.typ` controls its coursework, summary, and optional projects.
+The `instructor` input controls whether the Java instructor achievement appears.
 
 To add a new variant, add its profile to `resume.typ` and its name to `VARIANTS`
 in the `Makefile`.
