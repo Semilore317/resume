@@ -56,7 +56,10 @@
 #let tagline = "Software Engineer | Computer Science Student"
 #let contact = (
   "Lagos, Nigeria",
+  link("tel:+2349034883874")[+234 903 488 3874],
   link("mailto:abraham.oluwasemilore.bankole@gmail.com")[abraham.oluwasemilore.bankole\@gmail.com],
+)
+#let profiles = (
   link("https://abrahambankole.dev")[abrahambankole.dev],
   link("https://linkedin.com/in/abraham-bankole")[linkedin.com/in/abraham-bankole],
   link("https://github.com/Semilore317")[github.com/Semilore317],
@@ -111,7 +114,8 @@
   #v(-0.4em)
   #text(size: 10pt)[#tagline]
   #v(-0.3em)
-  #text(size: 8.4pt)[#contact.join([ #sym.bar.v ])]
+  #text(size: 8.4pt)[#contact.join([ #sym.bar.v ])] \
+  #text(size: 8.4pt)[#profiles.join([ #sym.bar.v ])]
 ]
 
 #if summary != none [
@@ -146,9 +150,9 @@
 = Experience
 
 #entry(
-  "Research Engineering Contributor | LLL Labs",
+  "Researcher & Software Engineer | LLL Labs",
   "TypeScript, React, Python, Geospatial Data",
-  "Aug 2026 - Present",
+  "Remote | Jun 2026 - Present",
 )
 #if variant == "trading" {
   bullets(
@@ -164,7 +168,7 @@
 #entry(
   "Backend Intern | SkillsForge",
   "Java 21, Spring Boot, Spring Security, PostgreSQL, Liquibase",
-  "Jan 2026 - Mar 2026",
+  "Ibadan, Nigeria | Jan 2026 - Mar 2026",
 )
 #bullets(
   [Built validated expense APIs, stateless JWT authentication, permission-gated transaction flows, and user-scoped data access for a shared Spring Boot backend.],
