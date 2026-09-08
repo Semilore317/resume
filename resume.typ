@@ -150,7 +150,7 @@
 = Experience
 
 #entry(
-  "Researcher & Software Engineer | LLL Labs",
+  "Researcher & Software Engineer | Lex te Loo Labs",
   "TypeScript, React, Python, Geospatial Data",
   "Remote | Jun 2026 - Present",
 )
