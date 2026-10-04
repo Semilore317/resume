@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Typst = 'typst',
-    [string]$Variants = 'general trading fintech'
+    [string]$Variants = 'general trading fintech meta_pe meta_network'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -42,4 +42,3 @@ foreach ($build in $builds) {
         Write-Output "Built $output"
     }
 }
-

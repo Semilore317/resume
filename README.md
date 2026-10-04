@@ -13,10 +13,13 @@ PDFs so they are easy to access and submit from a phone, tablet, or PC.
 | `general` | General software engineering | Valkyrie, Sköll, RuneStone-Bank |
 | `trading` | Exchanges and market infrastructure | Valkyrie, Sköll, RuneStone-Bank |
 | `fintech` | Payments, fraud, and risk | Valkyrie, RuneStone-Bank, Vantage |
+| `meta_pe` | Meta Production Engineer Intern | Unpacker, Valkyrie, Sköll |
+| `meta_network` | Meta Network Production Engineer Intern | Unpacker, Valkyrie, Sköll |
 
-All variants include the LLL Labs and SkillsForge experience entries. Relevant
-coursework and summaries are tailored to the target role. Each variant is built
-both with and without the Java instructor achievement.
+All variants include the LLL Laboratory and SkillsForge experience entries. Relevant
+coursework and technical skills are tailored to the target role. Each resume
+starts with Education after the contact header, with no opening summary paragraph.
+Each variant is built both with and without the Java instructor achievement.
 
 ## Setup
 
@@ -62,14 +65,14 @@ the same full-build workflow.
    make fintech
    ```
 
-   These commands create PDFs in `out/without-instructor/`. To build all six
+   These commands create PDFs in `out/without-instructor/`. To build all ten
    PDFs, run:
 
    ```sh
    make
    ```
 
-   On Windows, build all six PDFs with:
+   On Windows, build all ten PDFs with:
 
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
@@ -78,8 +81,14 @@ the same full-build workflow.
    To build selected variants on Windows, pass their names as one string:
 
    ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Variants "trading fintech"
-   ```
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Variants "trading fintech"
+  ```
+
+  For the two Meta-targeted resumes:
+
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1 -Variants "meta_pe meta_network"
+  ```
 
 4. After checking the PDF, save the change to GitHub:
 
@@ -95,7 +104,7 @@ project bullets`.
 ## Publishing to Google Drive on Windows
 
 Google Drive for desktop exposes the intended account at `G:`. Build the PDFs,
-then copy all six into `G:\My Drive\Resume\Latest`:
+then copy all ten into `G:\My Drive\Resume\Latest`:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
@@ -140,7 +149,7 @@ this repository.
 ## How variants work
 
 The selected variant comes from Typst's `variant` input. The profile near the
-top of `resume.typ` controls its coursework, summary, and optional projects.
+top of `resume.typ` controls its coursework, technical skills, and optional projects.
 The `instructor` input controls whether the Java instructor achievement appears.
 
 To add a new variant, add its profile to `resume.typ` and its name to `VARIANTS`

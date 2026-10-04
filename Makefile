@@ -2,7 +2,7 @@ TYPST   ?= typst
 SRC     := resume.typ
 OUT     := out
 NAME    := Abraham_Bankole_Resume
-VARIANTS := general trading fintech
+VARIANTS := general trading fintech meta_pe meta_network
 WITH_DIR := $(OUT)/with-instructor
 WITHOUT_DIR := $(OUT)/without-instructor
 WITH_PDFS := $(VARIANTS:%=$(WITH_DIR)/$(NAME)_%.pdf)

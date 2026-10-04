@@ -15,7 +15,9 @@
     rosetta: false,
     vantage: false,
     skoll: true,
-    summary: none,
+    unpacker: false,
+    runestone: true,
+    track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Programming Principles and Paradigms, Computer Organization and Architecture",
     languages: "Java, C#, TypeScript, Kotlin, Python, SQL, JavaScript, C++",
     platforms: "Spring Boot, ASP.NET Core, React, Angular, PostgreSQL, Kafka, Debezium, Liquibase",
@@ -26,7 +28,9 @@
     rosetta: false,
     vantage: false,
     skoll: true,
-    summary: [Computer Science student building exchange infrastructure, trading clients, and data-intensive systems. Interested in deterministic processing, market-data delivery, correctness under load, and reproducible analysis.],
+    unpacker: false,
+    runestone: true,
+    track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Probability II, Statistical Inference II",
     languages: "C#, C++, Java, Python, TypeScript, SQL",
     platforms: ".NET 10, ASP.NET Core, WebSockets, REST APIs, xUnit, CMake",
@@ -37,23 +41,74 @@
     rosetta: false,
     vantage: true,
     skoll: false,
-    summary: [Computer Science student building reliable financial systems across payments, transaction processing, fraud analysis, and event-driven backends, with a focus on data integrity, security, auditability, and real-time delivery.],
+    unpacker: false,
+    runestone: true,
+    track: "base",
     coursework: "Software Engineering, Systems Programming, Information Management Systems, Systems Analysis, Data Structures, Introduction to Algorithms, Programming Principles and Paradigms",
     languages: "Java, Kotlin, TypeScript, SQL, C#, Python",
     platforms: "Spring Boot, Ktor, REST APIs, PostgreSQL, Kafka, Debezium, Memgraph, Server-Sent Events",
     infrastructure_label: "Infrastructure & Security",
     infrastructure: "Docker, Docker Compose, Azure, JWT, Spring Security, Git, GitHub, Linux",
   ),
+  career_fair: (
+    rosetta: false,
+    vantage: true,
+    skoll: false,
+    unpacker: false,
+    runestone: true,
+    track: "base",
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Computer Organization and Architecture",
+    languages: "TypeScript, Java, C#, Kotlin, Python, SQL, C++",
+    platforms: "React, Angular, Spring Boot, ASP.NET Core, PostgreSQL, Kafka, Debezium, Memgraph",
+    infrastructure_label: "Tools & Infrastructure",
+    infrastructure: "Docker, Docker Compose, Azure, Git, GitHub, Linux",
+  ),
+  meta_pe: (
+    rosetta: false,
+    vantage: false,
+    skoll: true,
+    unpacker: true,
+    runestone: false,
+    track: "meta_pe",
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Software Engineering",
+    languages: "Python, C++, C#, Java, TypeScript, SQL",
+    platforms: ".NET 10, ASP.NET Core, xUnit, CMake, PostgreSQL, Docker",
+    infrastructure_label: "Systems & Protocols",
+    infrastructure: "Linux/UNIX, TCP/IP, HTTP, WebSockets, REST, GitHub Actions, Git",
+  ),
+  meta_network: (
+    rosetta: false,
+    vantage: false,
+    skoll: true,
+    unpacker: true,
+    runestone: false,
+    track: "meta_network",
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Software Engineering",
+    languages: "C++, Python, C#, Java, Shell, PowerShell",
+    platforms: ".NET 10, xUnit, CMake, Docker, GitHub Actions",
+    infrastructure_label: "Networking & Systems",
+    infrastructure: "TCP/IP, HTTP, WebSockets, REST, Linux/UNIX, Git",
+  ),
 ).at(variant)
 
 #let show_rosetta = profile.rosetta
 #let show_vantage = profile.vantage
 #let show_skoll = profile.skoll
-#let summary = profile.summary
+#let show_unpacker = profile.unpacker
+#let show_runestone = profile.runestone
+#let meta_track = profile.track
 // -------------------------------------------------------------
 
 #let name = "Abraham Bankole"
-#let tagline = "Software Engineer | Computer Science Student"
+#let tagline = if variant == "meta_pe" {
+  "Production & Systems Engineer | Computer Science Student"
+} else if variant == "meta_network" {
+  "Network & Systems Engineer | Computer Science Student"
+} else if variant == "career_fair" {
+  "Backend & Systems Software Engineer | Computer Science Student"
+} else {
+  "Software Engineer | Computer Science Student"
+}
 #let contact = (
   "Lagos, Nigeria",
   link("tel:+2349034883874")[+234 903 488 3874],
@@ -118,12 +173,6 @@
   #text(size: 8.4pt)[#profiles.join([ #sym.bar.v ])]
 ]
 
-#if summary != none [
-  #v(0.35em)
-  #set text(size: 9.4pt)
-  #summary
-]
-
 // ============================================================
 = Education
 
@@ -150,11 +199,16 @@
 = Experience
 
 #entry(
-  "Researcher & Software Engineer | Lex te Loo Labs",
+  "Researcher & Software Engineer | LLL Laboratory",
   "TypeScript, React, Python, Geospatial Data",
   "Remote | Jun 2026 - Present",
 )
-#if variant == "trading" {
+#if meta_track != "base" {
+  bullets(
+    [Engineered a reproducible Python pipeline over nine European Commission GHSL rasters, enabling browser-based comparison of population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020.],
+    [Consolidated 16 graphs and 100 source records into a provenance-aware model, with automated source, coverage, and provenance checks before evidence reached the research interface.],
+  )
+} else if variant == "trading" {
   bullets(
     [Enabled browser-based comparison of modelled population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020 by engineering a reproducible pipeline over nine European Commission GHSL rasters.],
   )
@@ -170,63 +224,102 @@
   "Java 21, Spring Boot, Spring Security, PostgreSQL, Liquibase",
   "Ibadan, Nigeria | Jan 2026 - Mar 2026",
 )
-#bullets(
-  [Built validated expense APIs, stateless JWT authentication, permission-gated transaction flows, and user-scoped data access for a shared Spring Boot backend.],
-  ..if variant != "trading" {
-    ([Added Liquibase migrations for user accounts and transaction ownership, replacing automatic Hibernate schema generation with controlled PostgreSQL schema changes.],)
-  } else {
-    ()
-  },
-)
+#if meta_track != "base" {
+  bullets(
+    [Implemented validated expense APIs, stateless JWT authentication, permission-gated transaction flows, and user-scoped data access in a shared Spring Boot backend.],
+    [Replaced automatic Hibernate schema generation with Liquibase migrations for user accounts and transaction ownership, making PostgreSQL schema changes repeatable across environments.],
+  )
+} else {
+  bullets(
+    [Implemented validated expense APIs, stateless JWT authentication, permission-gated transaction flows, and user-scoped data access in a shared Spring Boot backend.],
+    ..if variant != "trading" {
+      ([Added Liquibase migrations for user accounts and transaction ownership, replacing automatic Hibernate schema generation with controlled PostgreSQL schema changes.],)
+    } else {
+      ()
+    },
+  )
+}
 
 // ============================================================
 = Projects
 
+#if show_unpacker [
+  #entry(
+    link("https://github.com/Semilore317/Unpacker")[Unpacker | GitHub],
+    "C#, .NET, Avalonia, Linux, FPM, GitHub Actions",
+    "Jan 2026 - Present",
+  )
+  #bullets(
+    [Built a Linux desktop workflow that extracts five tar archive formats, discovers executables, generates launchers and .desktop entries, and creates DEB, RPM, or Pacman packages through FPM.],
+    [Automated user-local and system-wide installation with package-manager detection, dependency inspection, symlink creation, desktop integration, and tracked files for clean removal.],
+  )
+]
+
 #entry(
-  "Valkyrie",
+  link("https://github.com/Semilore317/valkyrie-dotnet")[Valkyrie | GitHub],
   "C#, .NET 10, ASP.NET Core, WebSockets, Angular, TypeScript, xUnit, FluentAssertions",
   "Jun 2026 - Present",
 )
 #let valkyrie_bullets = (
   [Built a multi-instrument .NET 10 exchange simulator from scratch, combining a limit order book and matching engine with ASP.NET Core REST/WebSocket APIs and an Angular dashboard.],
   [Designed the order book for O(log n) best-price access and O(1) average order lookup and cancellation using sorted price levels, indexed order IDs, FIFO queues, and integer-cent pricing.],
-  [Streamed multi-instrument books and trades over WebSockets from selectable synthetic and LOBSTER sources; computed session buy/sell VWAP and maker execution share in Angular.],
+  [Verified matching, order-book, REST/WebSocket, and LOBSTER replay behavior with 86 passing xUnit tests; streamed synthetic and historical market data into the Angular dashboard.],
 )
-#if variant == "fintech" {
-  bullets(..valkyrie_bullets.slice(0, 2))
+#let meta_valkyrie_bullets = (
+  [Built a multi-instrument exchange simulator with FIFO and pro-rata matching, integer-cent pricing, O(log n) best-price access, and O(1) average order lookup and cancellation.],
+  [Verified matching, order-book, REST/WebSocket, and LOBSTER replay behavior with 86 passing xUnit tests; exposed synthetic and historical feeds through REST and WebSocket APIs.],
+)
+#if meta_track != "base" {
+  bullets(..meta_valkyrie_bullets)
+} else if variant == "fintech" {
+  bullets(valkyrie_bullets.at(0), valkyrie_bullets.at(2))
 } else {
   bullets(..valkyrie_bullets)
 }
 
 #if show_skoll [
   #entry(
-    "Skoll",
+    link("https://github.com/Semilore317/skoll-cpp")[Skoll | GitHub],
     "C++20, CMake, IXWebSocket, nlohmann/json, doctest",
     "Aug 2026",
   )
-  #bullets(
-    [Built a C++20 trading client that consumes Valkyrie WebSocket data, maintains a local book replica, submits REST orders, and tracks position and mark-to-market P\&L.],
-    [Captured live WebSocket payloads to JSONL and replayed them in order through the same handler for repeatable offline strategy runs without sending orders.],
-  )
+  #if meta_track == "meta_network" {
+    bullets(
+      [Built a C++20 participant engine that translates WebSocket events into local order-book, fill, position, and profit-and-loss state while routing order execution through REST.],
+      [Enforced 10-second connection and transfer timeouts plus HTTP response validation; covered replay, book, portfolio, and strategy behavior with 14 doctest cases.],
+    )
+  } else if meta_track == "meta_pe" {
+    bullets(
+      [Built a C++20 participant engine that consumes WebSocket market data, maintains a local book, submits REST orders, tracks positions and profit and loss, and runs a market-making strategy.],
+      [Made strategy runs reproducible by capturing traffic to JSONL and replaying it through the live message path; covered replay, book, portfolio, and strategy behavior with 14 doctest cases.],
+    )
+  } else {
+    bullets(
+      [Built a C++20 trading client that consumes Valkyrie WebSocket data, maintains a local book replica, submits REST orders, and tracks position and mark-to-market P\&L.],
+      [Captured WebSocket payloads to JSONL and replayed them through the live message handler; covered replay, book, portfolio, and strategy behavior with 14 doctest cases.],
+    )
+  }
 ]
 
-#entry(
-  "RuneStone-Bank",
-  "Java 21, Kotlin, Spring Boot, Kafka, PostgreSQL, Debezium, Docker, Azure",
-  "Nov 2025 - Present",
-)
-#let runestone_bullets = (
-  [Structured a Java/Kotlin modular monolith into user/security, transaction, statement, and email domains, using service interfaces for synchronous calls and Kafka events for notifications.],
-  [Secured stateless JWT APIs with method-level ownership checks, restricting credit/debit to admins and transfers, histories, profiles, and statements to account owners.],
-  [Implemented a transactional outbox for account and transfer events, capturing PostgreSQL WAL with Debezium and routing Kafka events to Kotlin email listeners.],
-)
-#if variant == "trading" {
-  bullets(runestone_bullets.at(2))
-} else if variant == "fintech" {
-  bullets(..runestone_bullets)
-} else {
-  bullets(runestone_bullets.at(1), runestone_bullets.at(2))
-}
+#if show_runestone [
+  #entry(
+    link("https://github.com/Semilore317/RuneStone-Bank")[RuneStone-Bank | GitHub],
+    "Java 21, Kotlin, Spring Boot, Kafka, PostgreSQL, Debezium, Docker, Azure",
+    "Nov 2025 - Present",
+  )
+  #let runestone_bullets = (
+    [Structured a Java/Kotlin modular monolith into user/security, transaction, statement, and email domains, using service interfaces for synchronous calls and Kafka events for notifications.],
+    [Secured stateless JWT APIs with method-level ownership checks, restricting credit/debit to admins and transfers, histories, profiles, and statements to account owners.],
+    [Implemented a transactional outbox for account and transfer events, capturing PostgreSQL WAL with Debezium and routing Kafka events to Kotlin email listeners.],
+  )
+  #if variant == "trading" {
+    bullets(runestone_bullets.at(2))
+  } else if variant == "fintech" {
+    bullets(..runestone_bullets)
+  } else {
+    bullets(runestone_bullets.at(1), runestone_bullets.at(2))
+  }
+]
 
 #if show_vantage [
 #entry(
@@ -258,7 +351,7 @@
 = Achievements
 
 #let instructor_achievement = if include_instructor {
-  ([*Java instructor*, weekly university sessions for around 30 students. Object-oriented design, data structures, REST APIs.],)
+  ([*Java mentor*, taught object-oriented design, data structures, and REST APIs to around 30 students through weekly university sessions.],)
 } else {
   ()
 }
