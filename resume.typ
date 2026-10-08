@@ -19,8 +19,8 @@
     runestone: true,
     track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Programming Principles and Paradigms, Computer Organization and Architecture",
-    languages: "Java, C#, TypeScript, Kotlin, Python, SQL, JavaScript, C++",
-    platforms: "Spring Boot, ASP.NET Core, React, Angular, PostgreSQL, Kafka, Debezium, Liquibase",
+    languages: "Java, C#, C++, TypeScript, Kotlin, Python, SQL, JavaScript",
+    platforms: "Spring Boot, .NET, React, Angular, PostgreSQL, Kafka, Debezium, Liquibase",
     infrastructure_label: "Tools & Infrastructure",
     infrastructure: "Docker, Docker Compose, Azure, Git, GitHub, Linux",
   ),
@@ -33,7 +33,7 @@
     track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Probability II, Statistical Inference II",
     languages: "C#, C++, Java, Python, TypeScript, SQL",
-    platforms: ".NET 10, ASP.NET Core, WebSockets, REST APIs, xUnit, CMake",
+    platforms: ".NET 10, WebSockets, REST APIs, xUnit, CMake",
     infrastructure_label: "Tools & Infrastructure",
     infrastructure: "PostgreSQL, Kafka, Docker, Azure, Git, GitHub, Linux",
   ),
@@ -58,8 +58,8 @@
     runestone: true,
     track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Computer Organization and Architecture",
-    languages: "TypeScript, Java, C#, Kotlin, Python, SQL, C++",
-    platforms: "React, Angular, Spring Boot, ASP.NET Core, PostgreSQL, Kafka, Debezium, Memgraph",
+    languages: "TypeScript, Java, C#, C++, Kotlin, Python, SQL",
+    platforms: "React, Angular, Spring Boot, .NET, PostgreSQL, Kafka, Debezium, Memgraph",
     infrastructure_label: "Tools & Infrastructure",
     infrastructure: "Docker, Docker Compose, Azure, Git, GitHub, Linux",
   ),
@@ -71,8 +71,8 @@
     runestone: false,
     track: "meta_pe",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Software Engineering",
-    languages: "Python, C++, C#, Java, TypeScript, SQL",
-    platforms: ".NET 10, ASP.NET Core, xUnit, CMake, PostgreSQL, Docker",
+    languages: "Python, C#, C++, Java, TypeScript, SQL",
+    platforms: ".NET 10, xUnit, CMake, PostgreSQL, Docker",
     infrastructure_label: "Systems & Protocols",
     infrastructure: "Linux/UNIX, TCP/IP, HTTP, WebSockets, REST, GitHub Actions, Git",
   ),
@@ -84,7 +84,7 @@
     runestone: false,
     track: "meta_network",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Software Engineering",
-    languages: "C++, Python, C#, Java, Shell, PowerShell",
+    languages: "Python, C#, C++, Java, Shell, PowerShell",
     platforms: ".NET 10, xUnit, CMake, Docker, GitHub Actions",
     infrastructure_label: "Networking & Systems",
     infrastructure: "TCP/IP, HTTP, WebSockets, REST, Linux/UNIX, Git",
@@ -220,6 +220,13 @@
 }
 
 #entry(
+  "Section Leader (Volunteer) | Code in Place, Stanford University",
+  "Selected to lead weekly small-group sessions in introductory programming through Stanford University's Code in Place program.",
+  text(style: "italic")[Oct 2026 – Present],
+)
+#v(0.5em)
+
+#entry(
   "Backend Intern | SkillsForge",
   "Java 21, Spring Boot, Spring Security, PostgreSQL, Liquibase",
   "Ibadan, Nigeria | Jan 2026 - Mar 2026",
@@ -257,11 +264,11 @@
 
 #entry(
   link("https://github.com/Semilore317/valkyrie-dotnet")[Valkyrie | GitHub],
-  "C#, .NET 10, ASP.NET Core, WebSockets, Angular, TypeScript, xUnit, FluentAssertions",
+  "C#, .NET 10, WebSockets, Angular, TypeScript, xUnit, FluentAssertions",
   "Jun 2026 - Present",
 )
 #let valkyrie_bullets = (
-  [Built a multi-instrument .NET 10 exchange simulator from scratch, combining a limit order book and matching engine with ASP.NET Core REST/WebSocket APIs and an Angular dashboard.],
+  [Built a multi-instrument .NET 10 exchange simulator from scratch, combining a limit order book and matching engine with .NET REST/WebSocket APIs and an Angular dashboard.],
   [Designed the order book for O(log n) best-price access and O(1) average order lookup and cancellation using sorted price levels, indexed order IDs, FIFO queues, and integer-cent pricing.],
   [Verified matching, order-book, REST/WebSocket, and LOBSTER replay behavior with 86 passing xUnit tests; streamed synthetic and historical market data into the Angular dashboard.],
 )
