@@ -12,7 +12,10 @@ PDFs so they are easy to access and submit from a phone, tablet, or PC.
 | --- | --- | --- |
 | `general` | General software engineering | Valkyrie, Sköll, RuneStone-Bank |
 | `trading` | Exchanges and market infrastructure | Valkyrie, Sköll, RuneStone-Bank |
+| `optiver` | Optiver Amsterdam Software Engineer Internship | Valkyrie, Sköll, RuneStone-Bank |
 | `fintech` | Payments, fraud, and risk | Valkyrie, RuneStone-Bank, Vantage |
+| `health_insurance` | Software engineering internships in health insurance | Valkyrie, RuneStone-Bank, Vantage |
+| `career_fair` | General technical career fairs | Valkyrie, RuneStone-Bank, Vantage |
 | `meta_pe` | Meta Production Engineer Intern | Unpacker, Valkyrie, Sköll |
 | `meta_network` | Meta Network Production Engineer Intern | Unpacker, Valkyrie, Sköll |
 
@@ -104,7 +107,7 @@ project bullets`.
 ## Publishing to Google Drive on Windows
 
 Google Drive for desktop exposes the intended account at `G:`. Build the PDFs,
-then copy all ten into `G:\My Drive\Resume\Latest`:
+then copy all sixteen into `G:\My Drive\Resume\Latest`:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1

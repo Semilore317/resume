@@ -37,7 +37,33 @@
     infrastructure_label: "Tools & Infrastructure",
     infrastructure: "PostgreSQL, Kafka, Docker, Azure, Git, GitHub, Linux",
   ),
+  optiver: (
+    rosetta: false,
+    vantage: false,
+    skoll: true,
+    unpacker: false,
+    runestone: true,
+    track: "base",
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Probability II, Statistical Inference II",
+    languages: "C++, Python, Java, C#, TypeScript, SQL",
+    platforms: "C++20, CMake, .NET 10, WebSockets, REST APIs, xUnit",
+    infrastructure_label: "Systems & Infrastructure",
+    infrastructure: "Linux, Git, Docker, PostgreSQL, Kafka, Azure, GitHub",
+  ),
   fintech: (
+    rosetta: false,
+    vantage: true,
+    skoll: false,
+    unpacker: false,
+    runestone: true,
+    track: "base",
+    coursework: "Software Engineering, Systems Programming, Information Management Systems, Systems Analysis, Data Structures, Introduction to Algorithms, Programming Principles and Paradigms",
+    languages: "Java, Kotlin, TypeScript, SQL, C#, Python",
+    platforms: "Spring Boot, Ktor, REST APIs, PostgreSQL, Kafka, Debezium, Memgraph, Server-Sent Events",
+    infrastructure_label: "Infrastructure & Security",
+    infrastructure: "Docker, Docker Compose, Azure, JWT, Spring Security, Git, GitHub, Linux",
+  ),
+  health_insurance: (
     rosetta: false,
     vantage: true,
     skoll: false,
@@ -106,6 +132,8 @@
   "Network & Systems Engineer | Computer Science Student"
 } else if variant == "career_fair" {
   "Backend & Systems Software Engineer | Computer Science Student"
+} else if variant == "health_insurance" {
+  "Software Engineer | Health Insurance Technology"
 } else {
   "Software Engineer | Computer Science Student"
 }
@@ -121,7 +149,7 @@
 )
 
 #set page(
-  paper: "us-letter",
+  paper: if variant == "optiver" { "a4" } else { "us-letter" },
   margin: (x: 0.5in, y: 0.36in),
 )
 
@@ -208,7 +236,7 @@
     [Engineered a reproducible Python pipeline over nine European Commission GHSL rasters, enabling browser-based comparison of population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020.],
     [Consolidated 16 graphs and 100 source records into a provenance-aware model, with automated source, coverage, and provenance checks before evidence reached the research interface.],
   )
-} else if variant == "trading" {
+} else if variant in ("trading", "optiver") {
   bullets(
     [Enabled browser-based comparison of modelled population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020 by engineering a reproducible pipeline over nine European Commission GHSL rasters.],
   )
@@ -220,8 +248,8 @@
 }
 
 #entry(
-  "Section Leader (Volunteer) | Code in Place, Stanford University",
-  "Selected to lead weekly small-group sessions in introductory programming through Stanford University's Code in Place program.",
+  "Section Leader (Volunteer) | Stanford Code in Place X",
+  "Selected to lead weekly small-group sessions in introductory programming as part of Stanford University's Code in Place X program.",
   text(style: "italic")[Oct 2026 – Present],
 )
 #v(0.5em)
@@ -239,7 +267,7 @@
 } else {
   bullets(
     [Implemented validated expense APIs, stateless JWT authentication, permission-gated transaction flows, and user-scoped data access in a shared Spring Boot backend.],
-    ..if variant != "trading" {
+    ..if variant not in ("trading", "optiver") {
       ([Added Liquibase migrations for user accounts and transaction ownership, replacing automatic Hibernate schema generation with controlled PostgreSQL schema changes.],)
     } else {
       ()
@@ -319,9 +347,9 @@
     [Secured stateless JWT APIs with method-level ownership checks, restricting credit/debit to admins and transfers, histories, profiles, and statements to account owners.],
     [Implemented a transactional outbox for account and transfer events, capturing PostgreSQL WAL with Debezium and routing Kafka events to Kotlin email listeners.],
   )
-  #if variant == "trading" {
+  #if variant in ("trading", "optiver") {
     bullets(runestone_bullets.at(2))
-  } else if variant == "fintech" {
+  } else if variant in ("fintech", "health_insurance") {
     bullets(..runestone_bullets)
   } else {
     bullets(runestone_bullets.at(1), runestone_bullets.at(2))
