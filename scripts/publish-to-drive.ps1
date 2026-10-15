@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Destination = 'G:\My Drive\Resume\Latest',
-    [string]$Variants = 'general trading optiver fintech health_insurance career_fair meta_pe meta_network'
+    [string]$Variants = 'general trading optiver fintech career_fair meta_pe meta_network'
 )
 
 $ErrorActionPreference = 'Stop'

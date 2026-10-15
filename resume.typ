@@ -63,19 +63,6 @@
     infrastructure_label: "Infrastructure & Security",
     infrastructure: "Docker, Docker Compose, Azure, JWT, Spring Security, Git, GitHub, Linux",
   ),
-  health_insurance: (
-    rosetta: false,
-    vantage: true,
-    skoll: false,
-    unpacker: false,
-    runestone: true,
-    track: "base",
-    coursework: "Software Engineering, Systems Programming, Information Management Systems, Systems Analysis, Data Structures, Introduction to Algorithms, Programming Principles and Paradigms",
-    languages: "Java, Kotlin, TypeScript, SQL, C#, Python",
-    platforms: "Spring Boot, Ktor, REST APIs, PostgreSQL, Kafka, Debezium, Memgraph, Server-Sent Events",
-    infrastructure_label: "Infrastructure & Security",
-    infrastructure: "Docker, Docker Compose, Azure, JWT, Spring Security, Git, GitHub, Linux",
-  ),
   career_fair: (
     rosetta: false,
     vantage: true,
@@ -132,8 +119,6 @@
   "Network & Systems Engineer | Computer Science Student"
 } else if variant == "career_fair" {
   "Backend & Systems Software Engineer | Computer Science Student"
-} else if variant == "health_insurance" {
-  "Software Engineer | Health Insurance Technology"
 } else {
   "Software Engineer | Computer Science Student"
 }
@@ -248,8 +233,8 @@
 }
 
 #entry(
-  "Section Leader (Volunteer) | Stanford Code in Place X",
-  "Selected to lead weekly small-group sessions in introductory programming as part of Stanford University's Code in Place X program.",
+  "Teaching Classes | Stanford Code in Place X",
+  "Currently teaching classes through Stanford University's Code in Place X program.",
   text(style: "italic")[Oct 2026 – Present],
 )
 #v(0.5em)
@@ -349,7 +334,7 @@
   )
   #if variant in ("trading", "optiver") {
     bullets(runestone_bullets.at(2))
-  } else if variant in ("fintech", "health_insurance") {
+  } else if variant == "fintech" {
     bullets(..runestone_bullets)
   } else {
     bullets(runestone_bullets.at(1), runestone_bullets.at(2))
@@ -386,7 +371,7 @@
 = Achievements
 
 #let instructor_achievement = if include_instructor {
-  ([*Java mentor*, taught object-oriented design, data structures, and REST APIs to around 30 students through weekly university sessions.],)
+  ([*Java lessons*, currently taking weekly Java lessons on campus at the university.],)
 } else {
   ()
 }

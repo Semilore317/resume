@@ -14,7 +14,6 @@ PDFs so they are easy to access and submit from a phone, tablet, or PC.
 | `trading` | Exchanges and market infrastructure | Valkyrie, Sköll, RuneStone-Bank |
 | `optiver` | Optiver Amsterdam Software Engineer Internship | Valkyrie, Sköll, RuneStone-Bank |
 | `fintech` | Payments, fraud, and risk | Valkyrie, RuneStone-Bank, Vantage |
-| `health_insurance` | Software engineering internships in health insurance | Valkyrie, RuneStone-Bank, Vantage |
 | `career_fair` | General technical career fairs | Valkyrie, RuneStone-Bank, Vantage |
 | `meta_pe` | Meta Production Engineer Intern | Unpacker, Valkyrie, Sköll |
 | `meta_network` | Meta Network Production Engineer Intern | Unpacker, Valkyrie, Sköll |
@@ -22,7 +21,7 @@ PDFs so they are easy to access and submit from a phone, tablet, or PC.
 All variants include the LLL Laboratory and SkillsForge experience entries. Relevant
 coursework and technical skills are tailored to the target role. Each resume
 starts with Education after the contact header, with no opening summary paragraph.
-Each variant is built both with and without the Java instructor achievement.
+Each variant is built with or without the Java lessons entry.
 
 ## Setup
 
@@ -107,7 +106,7 @@ project bullets`.
 ## Publishing to Google Drive on Windows
 
 Google Drive for desktop exposes the intended account at `G:`. Build the PDFs,
-then copy all sixteen into `G:\My Drive\Resume\Latest`:
+then copy all fourteen into `G:\My Drive\Resume\Latest`:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
@@ -121,7 +120,7 @@ The publisher preserves the build folders in Drive:
 
 Both folders use the same clean filenames, such as
 `Abraham_Bankole_Resume_general.pdf`; the folder name identifies whether the
-Java instructor achievement is included.
+Java lessons entry is included.
 
 If the Drive letter changes, override it for that run:
 
@@ -153,7 +152,7 @@ this repository.
 
 The selected variant comes from Typst's `variant` input. The profile near the
 top of `resume.typ` controls its coursework, technical skills, and optional projects.
-The `instructor` input controls whether the Java instructor achievement appears.
+The `instructor` input controls whether the Java lessons entry appears.
 
 To add a new variant, add its profile to `resume.typ` and its name to `VARIANTS`
 in the `Makefile`.
