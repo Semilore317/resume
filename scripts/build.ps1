@@ -42,3 +42,20 @@ foreach ($build in $builds) {
         Write-Output "Built $output"
     }
 }
+
+$firmVariants = @(
+    @{ Variant = 'fintech'; Name = 'Scale_AI' },
+    @{ Variant = 'meta_pe'; Name = 'NVIDIA' },
+    @{ Variant = 'meta_network'; Name = 'Cloudflare' }
+)
+$firmOutputDirectory = Join-Path $repoRoot 'out\for-firms'
+
+foreach ($firmVariant in $firmVariants) {
+    if ($variantNames -contains $firmVariant.Variant) {
+        $source = Join-Path $repoRoot "out\without-instructor\Abraham_Bankole_Resume_$($firmVariant.Variant).pdf"
+        $destination = Join-Path $firmOutputDirectory "Abraham_Bankole_Resume_$($firmVariant.Name).pdf"
+        New-Item -ItemType Directory -Force -Path $firmOutputDirectory | Out-Null
+        Copy-Item -LiteralPath $source -Destination $destination -Force
+        Write-Output "Built firm-named copy $destination"
+    }
+}

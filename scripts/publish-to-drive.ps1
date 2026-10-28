@@ -30,6 +30,35 @@ foreach ($sourceSet in $sourceSets) {
         Copy-Item -LiteralPath $pdf.FullName -Destination $destinationPath -Force
         Write-Output "Published $sourceSet\$($pdf.Name)"
         $published++
+
+        $latestPath = Join-Path $Destination $pdf.Name
+        Copy-Item -LiteralPath $pdf.FullName -Destination $latestPath -Force
+        Write-Output "Published $($pdf.Name)"
+        $published++
+    }
+}
+
+$firmVariants = @(
+    @{ Variant = 'fintech'; Name = 'Scale_AI' },
+    @{ Variant = 'meta_pe'; Name = 'NVIDIA' },
+    @{ Variant = 'meta_network'; Name = 'Cloudflare' }
+)
+$firmSourceDirectory = Join-Path $repoRoot 'out\for-firms'
+
+foreach ($firmVariant in $firmVariants) {
+    if ($variantNames -contains $firmVariant.Variant) {
+        $firmName = "Abraham_Bankole_Resume_$($firmVariant.Name).pdf"
+        $firmPdf = Get-Item -LiteralPath (Join-Path $firmSourceDirectory $firmName)
+
+        foreach ($targetDirectory in @(
+            $Destination,
+            (Join-Path $Destination 'without-instructor'),
+            (Join-Path $Destination 'with-instructor')
+        )) {
+            Copy-Item -LiteralPath $firmPdf.FullName -Destination (Join-Path $targetDirectory $firmName) -Force
+            Write-Output "Published $firmName to $targetDirectory"
+            $published++
+        }
     }
 }
 

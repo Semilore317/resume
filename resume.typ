@@ -8,8 +8,6 @@
 // Chosen at build time:  typst compile --input variant=trading resume.typ
 // Falls back to "general" when no --input is given.
 #let variant = sys.inputs.at("variant", default: "general")
-#let include_instructor = sys.inputs.at("instructor", default: "without") == "with"
-
 #let profile = (
   general: (
     rosetta: false,
@@ -20,8 +18,9 @@
     track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Programming Principles and Paradigms, Computer Organization and Architecture",
     languages: "Java, C#, C++, TypeScript, Kotlin, Python, SQL, JavaScript",
-    platforms: "Spring Boot, .NET, React, Angular, PostgreSQL, Kafka, Debezium, Liquibase",
-    infrastructure_label: "Tools & Infrastructure",
+    frameworks: "Spring Boot, .NET, React, Angular",
+    data_label: "Data & Messaging",
+    data: "PostgreSQL, Kafka, Debezium, Liquibase",
     infrastructure: "Docker, Docker Compose, Azure, Git, GitHub, Linux",
   ),
   trading: (
@@ -33,9 +32,10 @@
     track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Probability II, Statistical Inference II",
     languages: "C#, C++, Java, Python, TypeScript, SQL",
-    platforms: ".NET 10, WebSockets, REST APIs, xUnit, CMake",
-    infrastructure_label: "Tools & Infrastructure",
-    infrastructure: "PostgreSQL, Kafka, Docker, Azure, Git, GitHub, Linux",
+    frameworks: ".NET 10, WebSockets, REST APIs, xUnit, CMake",
+    data_label: "Data & Messaging",
+    data: "PostgreSQL, Kafka",
+    infrastructure: "Docker, Azure, Git, GitHub, Linux",
   ),
   optiver: (
     rosetta: false,
@@ -46,9 +46,10 @@
     track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Probability II, Statistical Inference II",
     languages: "C++, Python, Java, C#, TypeScript, SQL",
-    platforms: "C++20, CMake, .NET 10, WebSockets, REST APIs, xUnit",
-    infrastructure_label: "Systems & Infrastructure",
-    infrastructure: "Linux, Git, Docker, PostgreSQL, Kafka, Azure, GitHub",
+    frameworks: "C++20, CMake, .NET 10, WebSockets, REST APIs, xUnit",
+    data_label: "Data & Messaging",
+    data: "PostgreSQL, Kafka",
+    infrastructure: "Linux, Git, Docker, Azure, GitHub",
   ),
   fintech: (
     rosetta: false,
@@ -59,8 +60,9 @@
     track: "base",
     coursework: "Software Engineering, Systems Programming, Information Management Systems, Systems Analysis, Data Structures, Introduction to Algorithms, Programming Principles and Paradigms",
     languages: "Java, Kotlin, TypeScript, SQL, C#, Python",
-    platforms: "Spring Boot, Ktor, REST APIs, PostgreSQL, Kafka, Debezium, Memgraph, Server-Sent Events",
-    infrastructure_label: "Infrastructure & Security",
+    frameworks: "Spring Boot, Ktor, REST APIs, Server-Sent Events",
+    data_label: "Data & Messaging",
+    data: "PostgreSQL, Kafka, Debezium, Memgraph",
     infrastructure: "Docker, Docker Compose, Azure, JWT, Spring Security, Git, GitHub, Linux",
   ),
   career_fair: (
@@ -72,35 +74,38 @@
     track: "base",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Computer Organization and Architecture",
     languages: "TypeScript, Java, C#, C++, Kotlin, Python, SQL",
-    platforms: "React, Angular, Spring Boot, .NET, PostgreSQL, Kafka, Debezium, Memgraph",
-    infrastructure_label: "Tools & Infrastructure",
+    frameworks: "React, Angular, Spring Boot, .NET",
+    data_label: "Data & Messaging",
+    data: "PostgreSQL, Kafka, Debezium, Memgraph",
     infrastructure: "Docker, Docker Compose, Azure, Git, GitHub, Linux",
   ),
   meta_pe: (
     rosetta: false,
     vantage: false,
-    skoll: true,
-    unpacker: true,
-    runestone: false,
+    skoll: false,
+    unpacker: false,
+    runestone: true,
     track: "meta_pe",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Software Engineering",
     languages: "Python, C#, C++, Java, TypeScript, SQL",
-    platforms: ".NET 10, xUnit, CMake, PostgreSQL, Docker",
-    infrastructure_label: "Systems & Protocols",
+    frameworks: ".NET 10, xUnit, CMake",
+    data_label: "Data & Storage",
+    data: "PostgreSQL",
     infrastructure: "Linux/UNIX, TCP/IP, HTTP, WebSockets, REST, GitHub Actions, Git",
   ),
   meta_network: (
     rosetta: false,
     vantage: false,
     skoll: true,
-    unpacker: true,
+    unpacker: false,
     runestone: false,
     track: "meta_network",
     coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Computer Organization and Architecture, Software Engineering",
     languages: "Python, C#, C++, Java, Shell, PowerShell",
-    platforms: ".NET 10, xUnit, CMake, Docker, GitHub Actions",
-    infrastructure_label: "Networking & Systems",
-    infrastructure: "TCP/IP, HTTP, WebSockets, REST, Linux/UNIX, Git",
+    frameworks: ".NET 10, xUnit, CMake",
+    data_label: "Protocols",
+    data: "TCP/IP, HTTP, WebSockets",
+    infrastructure: "Docker, GitHub Actions, Linux/UNIX, Git",
   ),
 ).at(variant)
 
@@ -204,8 +209,9 @@
 
 #set text(size: 9.5pt)
 *Languages:* #profile.languages \
-*Frameworks & Data:* #profile.platforms \
-*#profile.infrastructure_label:* #profile.infrastructure
+*Frameworks:* #profile.frameworks \
+*#profile.data_label:* #profile.data \
+*Tools & Infrastructure:* #profile.infrastructure
 #set text(size: 10pt)
 
 // ============================================================
@@ -223,19 +229,23 @@
   )
 } else if variant in ("trading", "optiver") {
   bullets(
-    [Enabled browser-based comparison of modelled population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020 by engineering a reproducible pipeline over nine European Commission GHSL rasters.],
+    [Built a reproducible pipeline over nine European Commission GHSL rasters, enabling browser-based comparison of population and built-surface change across 563,450 200 m equal-area cells for 2000, 2010, and 2020.],
   )
 } else {
   bullets(
     [Built an accessible React research platform organizing 42 Lagos urban-development questions across stakeholders, research lenses, and evidence relationships.],
-    [Enabled browser-based comparison of modelled population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020 by engineering a reproducible pipeline over nine European Commission GHSL rasters.],
+    [Built a reproducible pipeline over nine European Commission GHSL rasters, enabling browser-based comparison of population and built-surface change across 563,450 200 m equal-area cells for 2000, 2010, and 2020.],
   )
 }
 
 #entry(
-  "Teaching Classes | Stanford Code in Place X",
-  "Currently teaching classes through Stanford University's Code in Place X program.",
-  text(style: "italic")[Oct 2026 – Present],
+  "Section Leader | Stanford Code in Place X",
+  none,
+  "Remote | Oct 2026 - Present",
+)
+#bullets(
+  [Lead interactive Python sessions for a cohort of students, guiding them through programming concepts and problem-solving exercises.],
+  [Review weekly exercises and give feedback to help students strengthen their Python and problem-solving skills.],
 )
 #v(0.5em)
 
@@ -275,6 +285,7 @@
   )
 ]
 
+#if variant != "fintech" [
 #entry(
   link("https://github.com/Semilore317/valkyrie-dotnet")[Valkyrie | GitHub],
   "C#, .NET 10, WebSockets, Angular, TypeScript, xUnit, FluentAssertions",
@@ -296,6 +307,19 @@
 } else {
   bullets(..valkyrie_bullets)
 }
+]
+
+#if variant in ("fintech", "meta_pe", "meta_network") [
+#entry(
+  link("https://github.com/TruePadawan/SqlQueryStress.Avalonia")[SqlQueryStress.Avalonia | Open-source contribution],
+  "C#, .NET 10, SQL Server, Avalonia, xUnit, multithreading",
+  "Sep 2026 - Present",
+)
+#bullets(
+  [Ported SQL Server connection, parameter-substitution, and concurrent query execution workflows from the legacy desktop app into its C\#/.NET 10 Avalonia codebase; fixed an off-by-one parameter-row bug so each run starts with the first returned row.],
+  [Stress-tested 20+ concurrent threads across 10,000+ sub-millisecond query iterations; batched UI telemetry to reduce dispatcher freezes and added xUnit regression tests for workers, cancellation, orchestration, and exports.],
+)
+]
 
 #if show_skoll [
   #entry(
@@ -370,15 +394,8 @@
 // ============================================================
 = Achievements
 
-#let instructor_achievement = if include_instructor {
-  ([*Java lessons*, currently taking weekly Java lessons on campus at the university.],)
-} else {
-  ()
-}
-
 #bullets(
   [*Top 20 in Nigeria*, IEEEXtreme 19.0, the IEEE 24-hour global programming competition.],
   [*Top 50 Finalist and Team Lead*, SquadCo National Hackathon. Judged on API performance and system design.],
   [*3rd Place*, Quasito Systems Design Hackathon.],
-  ..instructor_achievement,
 )

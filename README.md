@@ -13,15 +13,15 @@ PDFs so they are easy to access and submit from a phone, tablet, or PC.
 | `general` | General software engineering | Valkyrie, Sköll, RuneStone-Bank |
 | `trading` | Exchanges and market infrastructure | Valkyrie, Sköll, RuneStone-Bank |
 | `optiver` | Optiver Amsterdam Software Engineer Internship | Valkyrie, Sköll, RuneStone-Bank |
-| `fintech` | Payments, fraud, and risk | Valkyrie, RuneStone-Bank, Vantage |
+| `fintech` | Scale AI product, payments, fraud, and data systems | RuneStone-Bank, Vantage, SqlQueryStress.Avalonia |
 | `career_fair` | General technical career fairs | Valkyrie, RuneStone-Bank, Vantage |
-| `meta_pe` | Meta Production Engineer Intern | Unpacker, Valkyrie, Sköll |
-| `meta_network` | Meta Network Production Engineer Intern | Unpacker, Valkyrie, Sköll |
+| `meta_pe` | NVIDIA backend and infrastructure engineering | Valkyrie, RuneStone-Bank, SqlQueryStress.Avalonia |
+| `meta_network` | Cloudflare network and systems engineering | Valkyrie, Sköll, SqlQueryStress.Avalonia |
 
 All variants include the LLL Laboratory and SkillsForge experience entries. Relevant
 coursework and technical skills are tailored to the target role. Each resume
 starts with Education after the contact header, with no opening summary paragraph.
-Each variant is built with or without the Java lessons entry.
+The achievements section lists competition results; Java lessons are not included.
 
 ## Setup
 
@@ -67,14 +67,14 @@ the same full-build workflow.
    make fintech
    ```
 
-   These commands create PDFs in `out/without-instructor/`. To build all ten
-   PDFs, run:
+   These commands create PDFs in `out/without-instructor/`. To build all fourteen
+   PDFs and the three firm-named copies, run:
 
    ```sh
    make
    ```
 
-   On Windows, build all ten PDFs with:
+   On Windows, build all fourteen PDFs and the three firm-named copies with:
 
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
@@ -119,8 +119,11 @@ The publisher preserves the build folders in Drive:
 - `Latest/without-instructor/`
 
 Both folders use the same clean filenames, such as
-`Abraham_Bankole_Resume_general.pdf`; the folder name identifies whether the
-Java lessons entry is included.
+`Abraham_Bankole_Resume_general.pdf`. They currently contain identical PDFs; the
+folder structure remains for compatibility with existing Drive organization.
+The publisher also updates the root of `Latest` and publishes firm-named copies
+for Scale AI, NVIDIA, and Cloudflare in all three locations. Those copies map to
+the `fintech`, `meta_pe`, and `meta_network` profiles respectively.
 
 If the Drive letter changes, override it for that run:
 
@@ -152,15 +155,16 @@ this repository.
 
 The selected variant comes from Typst's `variant` input. The profile near the
 top of `resume.typ` controls its coursework, technical skills, and optional projects.
-The `instructor` input controls whether the Java lessons entry appears.
+The `instructor` build input is retained for compatibility and no longer changes
+resume content.
 
 To add a new variant, add its profile to `resume.typ` and its name to `VARIANTS`
 in the `Makefile`.
 
 ## Generated files
 
-- `out/with-instructor/` contains instructor versions.
-- `out/without-instructor/` contains standard versions.
+- `out/with-instructor/` and `out/without-instructor/` contain the same variants;
+  both folders remain for compatibility with existing links and scripts.
 - `make clean` removes all locally generated PDFs.
 
 Generated PDFs are intentionally ignored by Git because they can always be
