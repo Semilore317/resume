@@ -13,12 +13,15 @@ PDFs so they are easy to access and submit from a phone, tablet, or PC.
 | `general` | General software engineering | Valkyrie, Sköll, RuneStone-Bank |
 | `trading` | Exchanges and market infrastructure | Valkyrie, Sköll, RuneStone-Bank |
 | `optiver` | Optiver Amsterdam Software Engineer Internship | Valkyrie, Sköll, RuneStone-Bank |
+| `autodesk` | Autodesk Fusion 360 Software Engineer Internship | Valkyrie, Sköll, RuneStone-Bank |
 | `fintech` | Scale AI product, payments, fraud, and data systems | RuneStone-Bank, Vantage, SqlQueryStress.Avalonia |
 | `career_fair` | General technical career fairs | Valkyrie, RuneStone-Bank, Vantage |
 | `meta_pe` | NVIDIA backend and infrastructure engineering | Valkyrie, RuneStone-Bank, SqlQueryStress.Avalonia |
 | `meta_network` | Cloudflare network and systems engineering | Valkyrie, Sköll, SqlQueryStress.Avalonia |
+| `jump_systems` | Jump Trading systems engineering internship | Unpacker, Valkyrie, Sköll |
+| `jump_ui` | Jump Trading UI software engineering internship | LLL Laboratory, Valkyrie, SqlQueryStress.Avalonia, Vantage |
 
-All variants include the LLL Laboratory and SkillsForge experience entries. Relevant
+All variants include the LLL Laboratory and The Skillsforge experience entries. Relevant
 coursework and technical skills are tailored to the target role. Each resume
 starts with Education after the contact header, with no opening summary paragraph.
 The achievements section lists competition results; Java lessons are not included.
@@ -67,14 +70,14 @@ the same full-build workflow.
    make fintech
    ```
 
-   These commands create PDFs in `out/without-instructor/`. To build all fourteen
+   These commands create PDFs in `out/without-instructor/`. To build all twenty
    PDFs and the three firm-named copies, run:
 
    ```sh
    make
    ```
 
-   On Windows, build all fourteen PDFs and the three firm-named copies with:
+   On Windows, build all twenty PDFs and the three firm-named copies with:
 
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
@@ -106,7 +109,7 @@ project bullets`.
 ## Publishing to Google Drive on Windows
 
 Google Drive for desktop exposes the intended account at `G:`. Build the PDFs,
-then copy all fourteen into `G:\My Drive\Resume\Latest`:
+then copy all twenty into `G:\My Drive\Resume\Latest`:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1

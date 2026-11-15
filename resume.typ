@@ -51,6 +51,20 @@
     data: "PostgreSQL, Kafka",
     infrastructure: "Linux, Git, Docker, Azure, GitHub",
   ),
+  autodesk: (
+    rosetta: false,
+    vantage: false,
+    skoll: true,
+    unpacker: false,
+    runestone: true,
+    track: "base",
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Programming Principles and Paradigms, Computer Organization and Architecture",
+    languages: "C++, C#, Java, TypeScript, Python, Kotlin, SQL",
+    frameworks: "C++20, .NET 10, Spring Boot, React, Angular",
+    data_label: "Data & Messaging",
+    data: "PostgreSQL, Kafka, Debezium",
+    infrastructure: "Git, GitHub, Docker, Linux, Azure",
+  ),
   fintech: (
     rosetta: false,
     vantage: true,
@@ -93,6 +107,34 @@
     data: "PostgreSQL",
     infrastructure: "Linux/UNIX, TCP/IP, HTTP, WebSockets, REST, GitHub Actions, Git",
   ),
+  jump_systems: (
+    rosetta: false,
+    vantage: false,
+    skoll: true,
+    unpacker: true,
+    runestone: false,
+    track: "jump_systems",
+    coursework: "Operating Systems, Systems Programming, Computer Organization and Architecture, Data Structures, Introduction to Algorithms, Software Engineering",
+    languages: "Python, C++, C#, Java, Shell, PowerShell",
+    frameworks: ".NET 10, C++20, CMake, xUnit, doctest",
+    data_label: "Networking & Protocols",
+    data: "TCP/IP, HTTP, WebSockets, REST",
+    infrastructure: "Linux/UNIX, Docker, Git, GitHub Actions",
+  ),
+  jump_ui: (
+    rosetta: false,
+    vantage: true,
+    skoll: false,
+    unpacker: false,
+    runestone: false,
+    track: "jump_ui",
+    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Computer Organization and Architecture",
+    languages: "TypeScript, Python, JavaScript, Java, C#, SQL",
+    frameworks: "React, Angular, REST APIs, Server-Sent Events",
+    data_label: "Real-time Data & APIs",
+    data: "WebSockets, REST, Server-Sent Events",
+    infrastructure: "Linux, Git, Docker, GitHub Actions",
+  ),
   meta_network: (
     rosetta: false,
     vantage: false,
@@ -120,8 +162,12 @@
 #let name = "Abraham Bankole"
 #let tagline = if variant == "meta_pe" {
   "Production & Systems Engineer | Computer Science Student"
+} else if variant == "jump_systems" {
+  "Systems & Infrastructure Engineer | Computer Science Student"
 } else if variant == "meta_network" {
   "Network & Systems Engineer | Computer Science Student"
+} else if variant == "jump_ui" {
+  "UI & Software Engineer | Computer Science Student"
 } else if variant == "career_fair" {
   "Backend & Systems Software Engineer | Computer Science Student"
 } else {
@@ -222,10 +268,15 @@
   "TypeScript, React, Python, Geospatial Data",
   "Remote | Jun 2026 - Present",
 )
-#if meta_track != "base" {
+#if meta_track != "base" and variant != "jump_ui" {
   bullets(
     [Engineered a reproducible Python pipeline over nine European Commission GHSL rasters, enabling browser-based comparison of population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020.],
     [Consolidated 16 graphs and 100 source records into a provenance-aware model, with automated source, coverage, and provenance checks before evidence reached the research interface.],
+  )
+} else if variant == "jump_ui" {
+  bullets(
+    [Built an accessible React research platform organizing 42 Lagos urban-development questions across stakeholders, research lenses, and evidence relationships.],
+    [Built a reproducible Python pipeline over nine European Commission GHSL rasters, enabling browser-based comparison of population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020.],
   )
 } else if variant in ("trading", "optiver") {
   bullets(
@@ -250,7 +301,7 @@
 #v(0.5em)
 
 #entry(
-  "Backend Intern | SkillsForge",
+  "Backend Intern | The Skillsforge",
   "Java 21, Spring Boot, Spring Security, PostgreSQL, Liquibase",
   "Ibadan, Nigeria | Jan 2026 - Mar 2026",
 )
@@ -300,7 +351,12 @@
   [Built a multi-instrument exchange simulator with FIFO and pro-rata matching, integer-cent pricing, O(log n) best-price access, and O(1) average order lookup and cancellation.],
   [Verified matching, order-book, REST/WebSocket, and LOBSTER replay behavior with 86 passing xUnit tests; exposed synthetic and historical feeds through REST and WebSocket APIs.],
 )
-#if meta_track != "base" {
+#if variant == "jump_ui" {
+  bullets(
+    [Built a multi-instrument exchange simulator with a live Angular dashboard, streaming synthetic and historical market data over WebSockets and REST APIs.],
+    [Implemented FIFO order matching and an indexed order book; verified matching, API, and replay behavior with 86 xUnit tests.],
+  )
+} else if meta_track != "base" {
   bullets(..meta_valkyrie_bullets)
 } else if variant == "fintech" {
   bullets(valkyrie_bullets.at(0), valkyrie_bullets.at(2))
@@ -309,7 +365,7 @@
 }
 ]
 
-#if variant in ("fintech", "meta_pe", "meta_network") [
+#if variant in ("fintech", "meta_pe", "meta_network", "jump_ui") [
 #entry(
   link("https://github.com/TruePadawan/SqlQueryStress.Avalonia")[SqlQueryStress.Avalonia | Open-source contribution],
   "C#, .NET 10, SQL Server, Avalonia, xUnit, multithreading",
@@ -327,7 +383,7 @@
     "C++20, CMake, IXWebSocket, nlohmann/json, doctest",
     "Aug 2026",
   )
-  #if meta_track == "meta_network" {
+  #if meta_track in ("meta_network", "jump_systems") {
     bullets(
       [Built a C++20 participant engine that translates WebSocket events into local order-book, fill, position, and profit-and-loss state while routing order execution through REST.],
       [Enforced 10-second connection and transfer timeouts plus HTTP response validation; covered replay, book, portfolio, and strategy behavior with 14 doctest cases.],
@@ -371,11 +427,18 @@
   "TypeScript, Kotlin, Ktor, Memgraph, REST APIs, Server-Sent Events, Docker",
   "May 2026",
 )
-#bullets(
+#if variant == "jump_ui" {
+  bullets(
+    [Built a TypeScript dashboard that visualizes transaction relationships and clustered mule-account dependencies from a real-time auditing service.],
+    [Delivered live trust-score and telemetry updates through Ktor server-sent events, avoiding polling.],
+  )
+} else {
+bullets(
   [Built a real-time transaction-auditing layer that ingested live payment-gateway webhooks through an asynchronous Kotlin backend and exposed documented REST routes to downstream consumers.],
   [Delivered continuous trust-score and telemetry updates without polling by implementing server-sent event handlers in Ktor.],
   [Surfaced mule-account rings by modelling transaction relationships in Memgraph and presenting clustered account dependencies in a TypeScript dashboard.],
 )
+}
 ]
 
 #if show_rosetta [

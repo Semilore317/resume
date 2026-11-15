@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$Typst = 'typst',
-    [string]$Variants = 'general trading optiver fintech career_fair meta_pe meta_network'
+    [string]$Variants = 'general trading optiver autodesk fintech career_fair meta_pe meta_network jump_systems jump_ui'
 )
 
 $ErrorActionPreference = 'Stop'
