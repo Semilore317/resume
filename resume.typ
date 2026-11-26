@@ -292,11 +292,11 @@
 #entry(
   "Section Leader | Stanford Code in Place X",
   none,
-  "Remote | Oct 2026 - Present",
+  "Remote | Oct 2026 - Nov 2026",
 )
 #bullets(
-  [Lead interactive Python sessions for a cohort of students, guiding them through programming concepts and problem-solving exercises.],
-  [Review weekly exercises and give feedback to help students strengthen their Python and problem-solving skills.],
+  [Conducted Stanford's Code in Place X course for students globally, taken by 3,500+ students.],
+  [Educated students in Python, guiding them through programming fundamentals and problem-solving.],
 )
 #v(0.5em)
 
