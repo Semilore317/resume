@@ -297,7 +297,7 @@
   "Remote | Oct 2026 - Nov 2026",
 )
 #bullets(
-  [Taught Python basics and led weekly small-group exercises in a course planned for about *3,500 students*.],
+  [Taught Python basics and led weekly small-group exercises in a course taken by over *3,500 students*.],
 )
 #v(0.5em)
 
