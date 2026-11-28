@@ -16,7 +16,7 @@
     unpacker: false,
     runestone: true,
     track: "base",
-    coursework: "Data Structures, Introduction to Algorithms, Operating Systems, Systems Programming, Software Engineering, Programming Principles and Paradigms, Computer Organization and Architecture",
+    coursework: none,
     languages: "Java, C#, C++, TypeScript, Kotlin, Python, SQL, JavaScript",
     frameworks: "Spring Boot, .NET, React, Angular",
     data_label: "Data & Messaging",
@@ -247,8 +247,10 @@
 )
 #v(-0.8em)
 #align(right)[#text(size: 9pt, style: "italic")[Expected Graduation: July 2028]]
-#v(-0.15em)
-#text(size: 8.9pt)[*Relevant Coursework:* #profile.coursework]
+#if profile.coursework != none [
+  #v(-0.15em)
+  #text(size: 8.9pt)[*Relevant Coursework:* #profile.coursework]
+]
 
 // ============================================================
 = Technical Skills
@@ -290,13 +292,12 @@
 }
 
 #entry(
-  "Section Leader | Stanford Code in Place X",
+  "Volunteer Section Leader | Stanford Code in Place X",
   none,
   "Remote | Oct 2026 - Nov 2026",
 )
 #bullets(
-  [Conducted Stanford's Code in Place X course for students globally, taken by 3,500+ students.],
-  [Educated students in Python, guiding them through programming fundamentals and problem-solving.],
+  [Led a weekly small-group section, taught Python fundamentals, and guided learners through programming exercises.],
 )
 #v(0.5em)
 
@@ -322,7 +323,21 @@
 }
 
 // ============================================================
-= Projects
+#if variant == "general" [
+  = Open Source
+
+  #entry(
+    link("https://github.com/TruePadawan/SqlQueryStress.Avalonia")[SQLQueryStress Avalonia Port | Contributor],
+    none,
+    "Oct 2026",
+  )
+  #bullets(
+    [Implemented SQL Server query workers with per-iteration parameter substitution and cancellation, plus a load engine that coordinates workers on dedicated threads.],
+    [Added xUnit tests for parameter row rotation, error handling, cancellation, and worker completion.],
+  )
+]
+
+#if variant == "general" [= Personal Projects] else [= Projects]
 
 #if show_unpacker [
   #entry(
@@ -345,7 +360,7 @@
 #let valkyrie_bullets = (
   [Built a multi-instrument .NET 10 exchange simulator from scratch, combining a limit order book and matching engine with .NET REST/WebSocket APIs and an Angular dashboard.],
   [Designed the order book for O(log n) best-price access and O(1) average order lookup and cancellation using sorted price levels, indexed order IDs, FIFO queues, and integer-cent pricing.],
-  [Verified matching, order-book, REST/WebSocket, and LOBSTER replay behavior with 86 passing xUnit tests; streamed synthetic and historical market data into the Angular dashboard.],
+  [Verified matching, the order book, REST/WebSocket APIs, and LOBSTER replay with 86 xUnit tests.],
 )
 #let meta_valkyrie_bullets = (
   [Built a multi-instrument exchange simulator with FIFO and pro-rata matching, integer-cent pricing, O(log n) best-price access, and O(1) average order lookup and cancellation.],
@@ -396,7 +411,7 @@
   } else {
     bullets(
       [Built a C++20 trading client that consumes Valkyrie WebSocket data, maintains a local book replica, submits REST orders, and tracks position and mark-to-market P\&L.],
-      [Captured WebSocket payloads to JSONL and replayed them through the live message handler; covered replay, book, portfolio, and strategy behavior with 14 doctest cases.],
+      [Replayed JSONL captures through the live handler for reproducible runs. Tested replay, book, portfolio, and strategy behavior with 14 doctest cases.],
     )
   }
 ]
