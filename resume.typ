@@ -394,16 +394,22 @@
   #entry(
     link("https://github.com/Semilore317/bristle")[Bristle | GitHub],
     "Bash, Linux",
-    "Dec 2026",
+    "Dec 2026 - Present",
   )
-  #bullets([Bristle is a tool I developed in Bash to simplify build artifact cleanup on the filesystem.])
+  #bullets(
+    [Developed a Bash utility for discovering and safely removing build artifacts across multiple programming ecosystems.],
+    [Implemented mount-boundary checks and symlink protection for safety.],
+  )
 
   #entry(
     link("https://github.com/Semilore317/One-Front")[One-Front | GitHub],
     "C++20, raylib, CMake, CTest",
-    "Sep 2026",
+    "Sep 2026 - Present",
   )
-  #bullets([One Front is a simple 2D game in raylib and C++20.])
+  #bullets(
+    [Developed a 2D platformer in C++20 and raylib.],
+    [Implemented collision handling, moving platforms, camera movement and programmatic level construction.],
+  )
 ]
 
 #if variant not in ("fintech", "linux_systems") [
