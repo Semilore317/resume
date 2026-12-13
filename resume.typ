@@ -347,8 +347,8 @@
   = Open Source
 
   #entry(
-    link("https://github.com/TruePadawan/SqlQueryStress.Avalonia")[SqlQueryStress.Avalonia | Contributor],
-    none,
+    link("https://github.com/TruePadawan/SqlQueryStress.Avalonia")[SqlQueryStress.Avalonia | Open Source Contributor],
+    "Eight merged pull requests",
     "Sep - Oct 2026",
   )
   #bullets(
@@ -398,7 +398,7 @@
   )
   #bullets(
     [Developed a Bash utility for discovering and safely removing build artifacts across multiple programming ecosystems.],
-    [Implemented mount-boundary checks and symlink protection for safety.],
+    [Implemented mount-boundary checks, symlink protection, and device/inode revalidation.],
   )
 
   #entry(
@@ -409,6 +409,7 @@
   #bullets(
     [Developed a 2D platformer in C++20 and raylib.],
     [Implemented collision handling, moving platforms, camera movement and programmatic level construction.],
+    [Successful CMake builds and CTest verification on both Ubuntu and Windows.],
   )
 ]
 
