@@ -135,6 +135,20 @@
     data: "WebSockets, REST, Server-Sent Events",
     infrastructure: "Linux, Git, Docker, GitHub Actions",
   ),
+  linux_systems: (
+    rosetta: false,
+    vantage: false,
+    skoll: false,
+    unpacker: true,
+    runestone: false,
+    track: "base",
+    coursework: "Operating Systems, Systems Programming, Computer Organization and Architecture, Data Structures",
+    languages: "C#, C++20, Java, Bash, Python, SQL",
+    frameworks: ".NET 10, Spring Boot, xUnit",
+    data_label: "Data & Storage",
+    data: "PostgreSQL, Liquibase",
+    infrastructure: "Linux, CMake, CTest, FPM, Docker, GitHub Actions, Git",
+  ),
   meta_network: (
     rosetta: false,
     vantage: false,
@@ -267,10 +281,12 @@
 
 #entry(
   "Researcher & Software Engineer | LLL Laboratory",
-  "TypeScript, React, Python, Geospatial Data",
+  if variant == "linux_systems" { "Node.js, Python, GitHub Actions" } else { "TypeScript, React, Python, Geospatial Data" },
   "Remote | Jun 2026 - Present",
 )
-#if meta_track != "base" and variant != "jump_ui" {
+#if variant == "linux_systems" {
+  bullets([Added provenance manifests and regression tests to make the multi-source research dataset traceable and repeatable across processing runs.])
+} else if meta_track != "base" and variant != "jump_ui" {
   bullets(
     [Engineered a reproducible Python pipeline over nine European Commission GHSL rasters, enabling browser-based comparison of population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020.],
     [Consolidated 16 graphs and 100 source records into a provenance-aware model, with automated source, coverage, and provenance checks before evidence reached the research interface.],
@@ -306,7 +322,11 @@
   "Java 21, Spring Boot, Spring Security, PostgreSQL, Liquibase",
   "Ibadan, Nigeria | Jan 2026 - Mar 2026",
 )
-#if meta_track != "base" {
+#if variant == "linux_systems" {
+  bullets(
+    [Added Liquibase migrations for user accounts and transaction ownership, replacing automatic Hibernate schema generation with controlled PostgreSQL schema changes.],
+  )
+} else if meta_track != "base" {
   bullets(
     [Implemented validated expense APIs, stateless JWT authentication, permission-gated transaction flows, and user-scoped data access in a shared Spring Boot backend.],
     [Replaced automatic Hibernate schema generation with Liquibase migrations for user accounts and transaction ownership, making PostgreSQL schema changes repeatable across environments.],
@@ -323,7 +343,19 @@
 }
 
 // ============================================================
-#if variant == "general" [
+#if variant == "linux_systems" [
+  = Open Source
+
+  #entry(
+    link("https://github.com/TruePadawan/SqlQueryStress.Avalonia")[SqlQueryStress.Avalonia | Contributor],
+    none,
+    "Sep - Oct 2026",
+  )
+  #bullets(
+    [Implemented SQL Server query workers with per-iteration parameter substitution and cancellation, plus a load engine that coordinates workers on dedicated threads.],
+    [Added xUnit tests for parameter row rotation, error handling, cancellation, and worker completion.],
+  )
+] else if variant == "general" [
   = Open Source
 
   #entry(
@@ -345,13 +377,36 @@
     "C#, .NET, Avalonia, Linux, FPM, GitHub Actions",
     "Jan 2026 - Present",
   )
-  #bullets(
-    [Built a Linux desktop workflow that extracts five tar archive formats, discovers executables, generates launchers and .desktop entries, and creates DEB, RPM, or Pacman packages through FPM.],
-    [Automated user-local and system-wide installation with package-manager detection, dependency inspection, symlink creation, desktop integration, and tracked files for clean removal.],
-  )
+  #if variant == "linux_systems" {
+    bullets(
+      [Built a Linux desktop workflow that extracts five tar archive formats, discovers executables, generates launchers and .desktop entries, and creates DEB, RPM, or Pacman packages through FPM.],
+      [Automated user-local and system-wide installation with package-manager detection, dependency inspection, symlink creation, and desktop integration.],
+    )
+  } else {
+    bullets(
+      [Built a Linux desktop workflow that extracts five tar archive formats, discovers executables, generates launchers and .desktop entries, and creates DEB, RPM, or Pacman packages through FPM.],
+      [Automated user-local and system-wide installation with package-manager detection, dependency inspection, symlink creation, desktop integration, and tracked files for clean removal.],
+    )
+  }
 ]
 
-#if variant != "fintech" [
+#if variant == "linux_systems" [
+  #entry(
+    link("https://github.com/Semilore317/bristle")[Bristle | GitHub],
+    "Bash, Linux",
+    "Dec 2026",
+  )
+  #bullets([Bristle is a tool I developed in Bash to simplify build artifact cleanup on the filesystem.])
+
+  #entry(
+    link("https://github.com/Semilore317/One-Front")[One-Front | GitHub],
+    "C++20, raylib, CMake, CTest",
+    "Sep 2026",
+  )
+  #bullets([One Front is a simple 2D game in raylib and C++20.])
+]
+
+#if variant not in ("fintech", "linux_systems") [
 #entry(
   link("https://github.com/Semilore317/valkyrie-dotnet")[Valkyrie | GitHub],
   "C#, .NET 10, WebSockets, Angular, TypeScript, xUnit, FluentAssertions",

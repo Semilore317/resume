@@ -2,7 +2,7 @@ TYPST   ?= typst
 SRC     := resume.typ
 OUT     := out
 NAME    := Abraham_Bankole_Resume
-VARIANTS := general trading optiver autodesk fintech career_fair meta_pe meta_network jump_systems jump_ui
+VARIANTS := general trading optiver autodesk fintech career_fair meta_pe meta_network jump_systems jump_ui linux_systems
 WITH_DIR := $(OUT)/with-instructor
 WITHOUT_DIR := $(OUT)/without-instructor
 WITH_PDFS := $(VARIANTS:%=$(WITH_DIR)/$(NAME)_%.pdf)
