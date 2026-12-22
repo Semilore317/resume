@@ -149,6 +149,20 @@
     data: "PostgreSQL, Liquibase",
     infrastructure: "Linux, CMake, CTest, FPM, Docker, GitHub Actions, Git",
   ),
+  python_engineering: (
+    rosetta: false,
+    vantage: false,
+    skoll: false,
+    unpacker: false,
+    runestone: false,
+    track: "base",
+    coursework: "Operating Systems, Systems Programming, Computer Organization and Architecture, Data Structures",
+    languages: "Python, C#, Java, C++20, Bash, SQL",
+    frameworks: "Typer, Pydantic, Pillow, boto3",
+    data_label: "Data & Testing",
+    data: "NumPy, Rasterio, PostgreSQL, unittest",
+    infrastructure: "Linux, uv, Ruff, Pyright, GitHub Actions, FFmpeg, Docker, Git",
+  ),
   meta_network: (
     rosetta: false,
     vantage: false,
@@ -281,10 +295,21 @@
 
 #entry(
   "Researcher & Software Engineer | LLL Laboratory",
-  if variant == "linux_systems" { "Node.js, Python, GitHub Actions" } else { "TypeScript, React, Python, Geospatial Data" },
+  if variant == "python_engineering" {
+    "Python, NumPy, Rasterio, Geospatial Data"
+  } else if variant == "linux_systems" {
+    "Node.js, Python, GitHub Actions"
+  } else {
+    "TypeScript, React, Python, Geospatial Data"
+  },
   "Remote | Jun 2026 - Present",
 )
-#if variant == "linux_systems" {
+#if variant == "python_engineering" {
+  bullets(
+    [Engineered a reproducible Python pipeline over nine European Commission GHSL rasters, enabling browser-based comparison of population and built-surface change across 563,450 equal-area 200 m cells for 2000, 2010, and 2020.],
+    [Added provenance manifests and regression tests to make the multi-source research dataset traceable and repeatable across processing runs.],
+  )
+} else if variant == "linux_systems" {
   bullets([Added provenance manifests and regression tests to make the multi-source research dataset traceable and repeatable across processing runs.])
 } else if meta_track != "base" and variant != "jump_ui" {
   bullets(
@@ -322,7 +347,7 @@
   "Java 21, Spring Boot, Spring Security, PostgreSQL, Liquibase",
   "Ibadan, Nigeria | Jan 2026 - Mar 2026",
 )
-#if variant == "linux_systems" {
+#if variant in ("linux_systems", "python_engineering") {
   bullets(
     [Added Liquibase migrations for user accounts and transaction ownership, replacing automatic Hibernate schema generation with controlled PostgreSQL schema changes.],
   )
@@ -343,7 +368,7 @@
 }
 
 // ============================================================
-#if variant == "linux_systems" [
+#if variant in ("linux_systems", "python_engineering") [
   = Open Source
 
   #entry(
@@ -413,7 +438,39 @@
   )
 ]
 
-#if variant not in ("fintech", "linux_systems") [
+#if variant == "python_engineering" [
+  #entry(
+    link("https://github.com/Semilore317/blog/tree/main/tools/media")[Blog Media Toolchain | GitHub],
+    "Python, Typer, Pillow, Pydantic, FFmpeg, uv",
+    "Dec 2026 - Present",
+  )
+  #bullets(
+    [Built a typed Python CLI that generates responsive images, progressive MP4, and adaptive HLS using Pillow and FFmpeg.],
+    [Versioned staged assets from source content and processing recipes, with Ruff and Pyright checks in GitHub Actions.],
+  )
+
+  #entry(
+    link("https://github.com/Semilore317/Locksmith")[Locksmith | GitHub],
+    "Python, CustomTkinter, PyInstaller, Linux",
+    "Apr 2025",
+  )
+  #bullets(
+    [Implemented the Python backend for a collaborative desktop password manager, including data models and local storage.],
+    [Resolved PyInstaller import and resource-path issues for the Linux executable, with DEB, RPM, and Arch release packages.],
+  )
+
+  #entry(
+    link("https://github.com/Semilore317/bristle")[Bristle | GitHub],
+    "Bash, Linux",
+    "Dec 2026 - Present",
+  )
+  #bullets(
+    [Developed a Bash utility for discovering and safely removing build artifacts across multiple programming ecosystems.],
+    [Implemented mount-boundary checks, symlink protection, and device/inode revalidation.],
+  )
+]
+
+#if variant not in ("fintech", "linux_systems", "python_engineering") [
 #entry(
   link("https://github.com/Semilore317/valkyrie-dotnet")[Valkyrie | GitHub],
   "C#, .NET 10, WebSockets, Angular, TypeScript, xUnit, FluentAssertions",

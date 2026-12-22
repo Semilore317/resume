@@ -21,6 +21,7 @@ PDFs so they are easy to access and submit from a phone, tablet, or PC.
 | `jump_systems` | Jump Trading systems engineering internship | Unpacker, Valkyrie, Sköll |
 | `jump_ui` | Jump Trading UI software engineering internship | LLL Laboratory, Valkyrie, SqlQueryStress.Avalonia, Vantage |
 | `linux_systems` | Linux, infrastructure and systems engineering | Unpacker, Bristle, One-Front |
+| `python_engineering` | Python engineering and Linux tooling | Blog Media Toolchain, Locksmith, Bristle |
 
 All variants include the LLL Laboratory and The Skillsforge experience entries. Relevant
 coursework and technical skills are tailored to the target role. Each resume
@@ -71,14 +72,14 @@ the same full-build workflow.
    make fintech
    ```
 
-   These commands create PDFs in `out/without-instructor/`. To build all twenty-two
+   These commands create PDFs in `out/without-instructor/`. To build all twenty-four
    PDFs and the three firm-named copies, run:
 
    ```sh
    make
    ```
 
-   On Windows, build all twenty-two PDFs and the three firm-named copies with:
+   On Windows, build all twenty-four PDFs and the three firm-named copies with:
 
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
@@ -110,7 +111,7 @@ project bullets`.
 ## Publishing to Google Drive on Windows
 
 Google Drive for desktop exposes the intended account at `G:`. Build the PDFs,
-then copy all twenty-two into `G:\My Drive\Resume\Latest`:
+then copy all twenty-four into `G:\My Drive\Resume\Latest`:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1
